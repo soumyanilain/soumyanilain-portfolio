@@ -11,6 +11,7 @@ import { initThemePicker } from './themePicker.js';
 import { initScrollFx } from './scrollFx.js';
 import { initBackToTop } from './backToTop.js';
 import { initProjectReveal } from './projectReveal.js';
+import { initProjectFilter } from './projectFilter.js';
 import { initChat } from './chat.js';
 import { initFooterUpdated } from './footerUpdated.js';
 
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollFx();
   initBackToTop();
   initProjectReveal();
+  initProjectFilter();
   initChat();
   initFooterUpdated();
 });

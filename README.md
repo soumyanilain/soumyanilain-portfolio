@@ -7,23 +7,25 @@ My personal portfolio. The layout is modeled on corporate executive bio pages: a
 ## What's on the site
 
 - **Hero:** photo, current role, location, contact, LinkedIn and GitHub
-- **About:** a short bio covering PwC, my MS at UNC Charlotte and what I'm looking for next
+- **About:** a short bio covering PwC, my MS at UNC Charlotte and what I'm looking for next, with quick-fact cards and the roles I'm open to
 - **At a glance:** areas of focus, education and certifications (AWS Cloud Practitioner, Azure Fundamentals)
 - **Experience:** a timeline, newest first, with current roles highlighted: Graduate Teaching Assistant at UNC Charlotte, MS in Computer Science, and three years at PwC Acceleration Centers
-- **Selected work:** live demo and GitHub links for each project
+- **Selected work:** equal-size cards, each with a screenshot of the live site, a headline number, and live demo and GitHub links. Filter buttons narrow the list to AI & ML, Full-stack, Data or Cloud & DevOps.
+  - [Resume Matcher](https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io): team project that ranks 111,199 LinkedIn postings against an uploaded resume with Apache Spark (PySpark, MLlib, Structured Streaming), deployed on Azure Container Apps ([code](https://github.com/soumyanilain/resume-job-matcher-spark))
   - [Sourcebook — NotebookLM Clone](https://notebooklm-clone-wbot2pofva-uc.a.run.app): RAG app with cited answers, reports, quizzes and flashcards (Python, ChromaDB, Gradio), deployed to Google Cloud Run with GitHub Actions ([code](https://github.com/soumyanilain/notebooklm-clone))
   - [MotionLCM](https://huggingface.co/spaces/soumyanilain/MotionLCM): real-time text-to-motion generation (ECCV 2024), on Hugging Face Spaces
   - [MatchTARA](https://matchtara.netlify.app/): full-stack TA/RA hiring platform (React, Node.js, PostgreSQL, Prisma)
   - [Netflix Viewing Behavior](https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis): interactive EDA dashboard (Observable, D3.js)
-  - [Tableau Portfolio](https://public.tableau.com/app/profile/soumyanil.ain/vizzes): business analytics dashboards
-- **Toolkit and contact:** tech stack and a contact section. I'm seeking 2027 New Grad and Spring 2027 Co-op roles.
+  - [Tableau Portfolio](https://public.tableau.com/app/profile/soumyanil.ain/vizzes): five public workbooks of business analytics dashboards
+- **Toolkit:** skills in six groups: languages, frameworks, generative AI & RAG, machine learning, cloud & DevOps, and data & visualization
+- **Contact:** a panel with an email button and my GitHub and LinkedIn. I'm seeking 2027 New Grad and Spring 2027 Co-op roles.
 
 ## Features
 
 - **Five color themes:** Forest green (default), Orange, Blue, Burgundy and Charcoal. The choice is saved in the browser.
 - **"Ask AI" chat widget:** answers common recruiter questions about my experience, projects, stack and job search
 - **Scroll extras:** a progress bar along the top, a back-to-top button, and a nav bar that hides while scrolling down
-- **Project card animations:** cards fade in as you scroll to them, and this turns off for visitors who prefer reduced motion
+- **Cards throughout:** every section uses the same card style as the projects. Cards fade in as you scroll to them (off for visitors who prefer reduced motion), and project cards can be filtered by area
 - **Responsive:** works from wide desktops down to phones
 - **"Page updated" date:** a small info button in the footer; click it to see when the site was last published. The date is stamped automatically on every deploy.
 - **Search and link previews:** meta and Open Graph tags, structured data for my profile, `robots.txt` and `sitemap.xml`
@@ -42,7 +44,8 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 ├── scripts/
 │   └── stamp-updated-date.sh   Writes the deploy date into the page, structured data and sitemap
 ├── assets/
-│   └── profile.jpg             Hero photo (also the chat avatar and favicon)
+│   ├── profile.jpg             Hero photo (also the chat avatar and favicon)
+│   └── projects/               960x600 screenshots of each live project, used on the project cards
 ├── css/                        Loaded in this order from index.html
 │   ├── base.css                Color tokens, theme variants, reset, typography
 │   ├── layout.css              Nav, hero, footer
@@ -55,7 +58,8 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   ├── themePicker.js          Theme dropdown + saved preference
 │   ├── scrollFx.js             Progress bar + hide-on-scroll nav
 │   ├── backToTop.js            Back-to-top button
-│   ├── projectReveal.js        Project card entrance animation
+│   ├── projectReveal.js        Card entrance animation (project cards and anything with class="reveal")
+│   ├── projectFilter.js        Project filter buttons and counts
 │   ├── footerUpdated.js        Footer info button that reveals the "Page updated" date
 │   ├── chat.js                 Chat widget controller
 │   └── chat/
@@ -84,6 +88,7 @@ If JavaScript fails to load, all the content still shows; you just lose the anim
 | To change... | Edit |
 |---|---|
 | Hero, about, experience, projects, contact | `index.html` |
+| Add a project card | `index.html`: copy a card in `#projects`, set its `data-categories` (`ml`, `fullstack`, `data`, `cloud`) and add a 960x600 screenshot to `assets/projects/`. The filter counts update themselves. |
 | Timeline look | `css/sections.css` (`.timeline-*`), plus the phone layout in `css/responsive.css` |
 | Theme colors or the default theme | `css/base.css` and `DEFAULT_THEME` in `js/themePicker.js` |
 | What the chat knows | `js/chat/knowledge.js` **and** the fallback answers in `js/chat/api.js` |

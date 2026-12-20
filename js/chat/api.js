@@ -21,6 +21,12 @@ function localFallback(question) {
   if (/pwc|experience|work|job/.test(q)) {
     return "Soumyanil worked at **PwC Acceleration Centers** for three years (Aug 2022 – Aug 2025) as a Software Development Engineer. He built enterprise full-stack features in Java, Spring Boot, and React, integrated with AWS and Azure, and contributed to data pipelines processing millions of records. He started as an intern in summer 2022 and converted to a return offer. Since September 2026 he's also been a Graduate Teaching Assistant at UNC Charlotte for ITIS 3300: Software Requirements, Analysis & Testing.";
   }
+  if (/\b(ai|genai|llms?|langchain|graphrag|generative)\b|rag skills?|ai skills?|knowledge graph/.test(q)) {
+    return "On the **generative AI** side he builds RAG apps end to end: hybrid BM25 + vector search over ChromaDB with embeddings, cross-encoder reranking, Groq and OpenAI LLMs, prompt engineering, and evaluation with Hit@k, MRR and LLM-judged correctness. He also works with LangChain and built the knowledge-graph part of a GraphRAG project sponsored by Honeywell. You can try his RAG app **Sourcebook** at https://notebooklm-clone-wbot2pofva-uc.a.run.app, and **Resume Matcher** uses an LLM to turn a resume PDF into a job profile.";
+  }
+  if (/resume matcher|matcher|spark|linkedin|job match/.test(q)) {
+    return "**Resume Matcher** is a team project from his ITCS 6190 cloud computing course. You upload a resume as a PDF and it ranks the best-fitting LinkedIn jobs out of 111,199 real postings with Apache Spark. Spark MLlib models predict the job category and experience level and fill in missing salaries, and Spark Structured Streaming replays new postings and raises an alert when one fits. It runs on Azure Container Apps: https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io (it sleeps when idle, so the first visit can take a minute or two).";
+  }
   if (/notebooklm|notebook|sourcebook|\brag\b|retrieval|cloud run/.test(q)) {
     return "**Sourcebook** is his NotebookLM-style RAG app. You add PDFs, slide decks, text files or web pages to a notebook, ask questions and get answers cited down to the page or slide, and generate reports, quizzes and flashcards. It uses hybrid BM25 + vector retrieval (picked after benchmarking four retrieval strategies) and deploys to Google Cloud Run through a GitHub Actions CI/CD pipeline. Try it at https://notebooklm-clone-wbot2pofva-uc.a.run.app (the first load can take ~20 seconds while it wakes up).";
   }
@@ -34,7 +40,7 @@ function localFallback(question) {
     return "Since September 2026 he's been a **Graduate Teaching Assistant** in UNC Charlotte's Department of Computer Science, supporting ITIS 3300: Software Requirements, Analysis & Testing under Dr. Frazier Smith.";
   }
   if (/tech|stack|skill|language|framework/.test(q)) {
-    return "His core stack:\n\n**Languages:** Java, JavaScript/TypeScript, Python, SQL\n**Frameworks:** Spring Boot, React, Angular, Node.js/Express, FastAPI\n**Cloud & Data:** AWS, Azure, Docker, Kubernetes, PostgreSQL, MongoDB, Kafka\n**ML & Visualization:** PyTorch, Hugging Face, Gradio, D3.js, Tableau";
+    return "His core stack:\n\n**Languages:** Java, JavaScript/TypeScript, Python, SQL\n**Frameworks:** Spring Boot, React, Angular, Node.js/Express, FastAPI, Streamlit, Gradio\n**Generative AI & RAG:** RAG, GraphRAG, LangChain, ChromaDB, embeddings, hybrid search and reranking, Groq, OpenAI API, prompt engineering, RAG evaluation\n**Machine Learning:** PyTorch, scikit-learn, Spark MLlib, Hugging Face, NLP\n**Cloud & DevOps:** AWS, Azure, Google Cloud, Docker, Kubernetes, GitHub Actions\n**Data & Visualization:** PostgreSQL, MongoDB, Apache Spark, Kafka, D3.js, Tableau";
   }
   if (/education|study|university|college|gpa|degree|school/.test(q)) {
     return "He's pursuing an **MS in Computer Science at UNC Charlotte**, graduating May 2027. His undergrad was a B.Tech in Electronics and Communication Engineering from SRM Institute of Science and Technology (2018–2022). He also holds AWS Cloud Practitioner and Azure Fundamentals certifications.";
@@ -43,12 +49,12 @@ function localFallback(question) {
     return "Reach Soumyanil at **soumyanilain@gmail.com** or +1 (980) 406-2716. He's also on LinkedIn (linkedin.com/in/soumyanilain) and GitHub (github.com/soumyanilain).";
   }
   if (/project|portfolio|build/.test(q)) {
-    return "His featured projects are:\n\n1. **Sourcebook** — NotebookLM-style RAG app with cited answers (Python, ChromaDB, Cloud Run)\n2. **MotionLCM** — real-time text-to-motion (PyTorch, Gradio, deployed on HF Spaces)\n3. **MatchTARA** — TA/RA hiring platform (React, Node, Postgres, Prisma)\n4. **Netflix Viewing Behavior** — Observable Framework EDA dashboard\n5. **Tableau Portfolio** — public dashboards for business analytics\n\nScroll up to the Selected Work section for details and links.";
+    return "His featured projects are:\n\n1. **Resume Matcher** — resume-to-job matching over 111k LinkedIn postings (PySpark, MLlib, Streaming, Azure)\n2. **Sourcebook** — NotebookLM-style RAG app with cited answers (Python, ChromaDB, Cloud Run)\n3. **MotionLCM** — real-time text-to-motion (PyTorch, Gradio, deployed on HF Spaces)\n4. **MatchTARA** — TA/RA hiring platform (React, Node, Postgres, Prisma)\n5. **Netflix Viewing Behavior** — Observable Framework EDA dashboard\n6. **Tableau Portfolio** — public dashboards for business analytics\n\nScroll up to the Selected Work section for details and links.";
   }
   if (/^(hi|hello|hey)/.test(q)) {
     return "Hi there! Ask me anything about Soumyanil's experience, projects, tech stack, or what he's looking for next.";
   }
-  return "I have info on Soumyanil's experience at PwC, his projects (Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad and Spring 2027 Co-op search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
+  return "I have info on Soumyanil's experience at PwC, his projects (Resume Matcher, Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad and Spring 2027 Co-op search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
 }
 
 // ----- Direct call to Anthropic API (browser → API) -----------------------

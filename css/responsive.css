@@ -37,19 +37,6 @@ body {
     padding: 60px 24px;
   }
 
-  .at-glance-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tech-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
@@ -70,26 +57,6 @@ body {
   footer {
     padding-bottom: 96px;
   }
-}
-
-/* ----- Timeline: single column on narrow screens ------------------------- */
-@media (max-width: 720px) {
-  .timeline-item {
-    --rail: 8px;
-    --dot-y: 3px;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
-    padding-left: 36px;
-    padding-bottom: 40px;
-  }
-  .timeline-item > *,
-  .timeline-item > .timeline-date {
-    grid-column: 1;
-    grid-row: auto;
-    text-align: left;
-    padding-top: 0;
-  }
-  .timeline-date { margin-bottom: 6px; }
 }
 
 /* ----- Chat button: round icon only, so it covers less text --------------- */
@@ -122,10 +89,6 @@ body {
     padding: 48px 16px;
   }
 
-  .tech-grid {
-    grid-template-columns: 1fr;
-  }
-
   .footer-top {
     grid-template-columns: 1fr;
   }
@@ -137,11 +100,6 @@ body {
 
   .topnav-inner {
     padding: 0 16px;
-  }
-
-  /* Project cards with less padding so they breathe on narrow screens */
-  .project-card {
-    padding: 32px 24px;
   }
 
   /* Back-to-top button shrinks slightly */
