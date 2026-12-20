@@ -3,12 +3,12 @@
    ========================================================================== */
 
 :root {
-  /* Brand palette (default: Forest green theme) */
-  --pwc-orange: #1B5E3F;
-  --pwc-orange-dark: #0F3D27;
-  --pwc-yellow: #FFD166;
-  --pwc-rose: #94C973;
-  --pwc-burgundy: #2C3E2D;
+  /* Accent palette (default: Forest green theme). Each theme below overrides these. */
+  --accent: #1B5E3F;        /* main color: links, buttons, numbers, eyebrows */
+  --accent-dark: #0F3D27;   /* hover states and text on tinted backgrounds */
+  --highlight: #FFD166;     /* bright second color: gradients, focus rings, chat pulse */
+  --accent-light: #94C973;  /* third stripe of the accent strip and logo */
+  --accent-deep: #2C3E2D;   /* fourth stripe of the accent strip and logo */
 
   /* Neutrals */
   --ink: #2D2D2D;
@@ -20,51 +20,51 @@
   /* Surfaces */
   --bg: #FFFFFF;
   --bg-soft: #FAFAFA;
-  --peach: #E2EBD5;
+  --accent-tint: #E2EBD5;   /* pale tint of the accent: badges, icon circles, panels */
   --footer: #2D2D2D;
   --footer-text: #B5B5B5;
 }
 
 /* ----- Theme variants (override accent palette) -------------------------- */
 [data-theme="orange"] {
-  --pwc-orange: #D04A02;
-  --pwc-orange-dark: #A93B00;
-  --pwc-yellow: #FFB600;
-  --pwc-rose: #E27588;
-  --pwc-burgundy: #602320;
-  --peach: #FBE6D7;
+  --accent: #D04A02;
+  --accent-dark: #A93B00;
+  --highlight: #FFB600;
+  --accent-light: #E27588;
+  --accent-deep: #602320;
+  --accent-tint: #FBE6D7;
 }
 [data-theme="blue"] {
-  --pwc-orange: #0F4C81;
-  --pwc-orange-dark: #093561;
-  --pwc-yellow: #4FACFE;
-  --pwc-rose: #6EE7B7;
-  --pwc-burgundy: #1E3A5F;
-  --peach: #DCE7F2;
+  --accent: #0F4C81;
+  --accent-dark: #093561;
+  --highlight: #4FACFE;
+  --accent-light: #6EE7B7;
+  --accent-deep: #1E3A5F;
+  --accent-tint: #DCE7F2;
 }
 [data-theme="forest"] {
-  --pwc-orange: #1B5E3F;
-  --pwc-orange-dark: #0F3D27;
-  --pwc-yellow: #FFD166;
-  --pwc-rose: #94C973;
-  --pwc-burgundy: #2C3E2D;
-  --peach: #E2EBD5;
+  --accent: #1B5E3F;
+  --accent-dark: #0F3D27;
+  --highlight: #FFD166;
+  --accent-light: #94C973;
+  --accent-deep: #2C3E2D;
+  --accent-tint: #E2EBD5;
 }
 [data-theme="burgundy"] {
-  --pwc-orange: #8B2635;
-  --pwc-orange-dark: #5F1820;
-  --pwc-yellow: #E8A87C;
-  --pwc-rose: #C38D9E;
-  --pwc-burgundy: #3A1015;
-  --peach: #F5DDDC;
+  --accent: #8B2635;
+  --accent-dark: #5F1820;
+  --highlight: #E8A87C;
+  --accent-light: #C38D9E;
+  --accent-deep: #3A1015;
+  --accent-tint: #F5DDDC;
 }
 [data-theme="charcoal"] {
-  --pwc-orange: #2D2D2D;
-  --pwc-orange-dark: #111111;
-  --pwc-yellow: #B0B0B0;
-  --pwc-rose: #777777;
-  --pwc-burgundy: #1A1A1A;
-  --peach: #EFEFEF;
+  --accent: #2D2D2D;
+  --accent-dark: #111111;
+  --highlight: #B0B0B0;
+  --accent-light: #777777;
+  --accent-deep: #1A1A1A;
+  --accent-tint: #EFEFEF;
 }
 
 /* ----- Reset ------------------------------------------------------------- */

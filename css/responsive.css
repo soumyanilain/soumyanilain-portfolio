@@ -10,6 +10,13 @@ body {
   max-width: 100%;
 }
 
+/* ----- Narrow laptop: About quick facts move under the text --------------- */
+@media (max-width: 1100px) {
+  .bio-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .bio-aside { position: static; }
+  .bio-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* ----- Tablet & small laptop --------------------------------------------- */
 @media (max-width: 960px) {
   .hero {
@@ -57,6 +64,34 @@ body {
   footer {
     padding-bottom: 96px;
   }
+
+  /* Section cards: two-column projects and toolkit, single-column At a glance */
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .at-glance-grid { grid-template-columns: minmax(0, 1fr); }
+  .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-cta { padding: 60px 24px; }
+  .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px; }
+}
+
+/* ----- Quick facts in two columns; timeline in one column ------------------ */
+@media (max-width: 720px) {
+  .bio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline-item {
+    --rail: 8px;
+    --dot-y: 3px;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    padding-left: 36px;
+    padding-bottom: 28px;
+  }
+  .timeline-item > .timeline-date {
+    grid-column: 1;
+    text-align: left;
+    padding-top: 0;
+    margin-bottom: 10px;
+  }
+  .timeline-card { grid-column: 1; padding: 20px; }
+  .timeline-head { flex-wrap: wrap; }
 }
 
 /* ----- Chat button: round icon only, so it covers less text --------------- */
@@ -69,6 +104,17 @@ body {
   }
   .chat-fab > span:not(.pulse) { display: none; }
   .chat-fab svg { width: 22px; height: 22px; }
+}
+
+/* ----- Projects on phones: one column, tighter filter buttons -------------- */
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .project-toolbar { margin-top: -24px; }
+  .project-filters { gap: 8px; }
+  .project-filter { padding: 0 14px; }
 }
 
 /* ----- Phones ------------------------------------------------------------ */
@@ -128,4 +174,32 @@ body {
     max-height: 100%;
     border-radius: 0;
   }
+
+  /* Section cards: smaller padding and quick-fact numbers */
+  .bio-stat { padding: 16px; }
+  .bio-stat-value { font-size: 26px; }
+  .project-cats { white-space: normal; }
+  .tech-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-cta { padding: 48px 16px; }
+  .contact-panel { padding: 28px 20px; }
+  .contact-card { padding: 24px; }
+  .glance-col, .tech-col { padding: 24px; }
+}
+
+/* ----- Reduced motion: no fade-in or hover lift ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body.js-ready .project-card,
+  body.js-ready .project-card.is-visible,
+  body.js-ready .reveal,
+  body.js-ready .reveal.is-visible {
+    opacity: 1;
+    animation: none;
+  }
+  .project-card,
+  .project-card:hover,
+  .project-card:hover .project-shot img,
+  .bio-stat:hover,
+  .glance-col:hover,
+  .timeline-card:hover,
+  .tech-col:hover { transform: none; }
 }

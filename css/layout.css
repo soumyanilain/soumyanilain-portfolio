@@ -2,15 +2,15 @@
    layout.css — Top-level page chrome: accent bar, nav, hero, footer
    ========================================================================== */
 
-/* ----- PwC signature 4-color accent strip -------------------------------- */
+/* ----- 4-color accent strip along the top of the page -------------------- */
 .accent-bar {
   height: 6px;
   background: linear-gradient(
     90deg,
-    var(--pwc-orange) 0% 25%,
-    var(--pwc-yellow) 25% 50%,
-    var(--pwc-rose) 50% 75%,
-    var(--pwc-burgundy) 75% 100%
+    var(--accent) 0% 25%,
+    var(--highlight) 25% 50%,
+    var(--accent-light) 50% 75%,
+    var(--accent-deep) 75% 100%
   );
 }
 
@@ -50,10 +50,10 @@
 .brand-mark span {
   border-radius: 1px;
 }
-.brand-mark span:nth-child(1) { background: var(--pwc-orange); }
-.brand-mark span:nth-child(2) { background: var(--pwc-yellow); }
-.brand-mark span:nth-child(3) { background: var(--pwc-rose); }
-.brand-mark span:nth-child(4) { background: var(--pwc-burgundy); }
+.brand-mark span:nth-child(1) { background: var(--accent); }
+.brand-mark span:nth-child(2) { background: var(--highlight); }
+.brand-mark span:nth-child(3) { background: var(--accent-light); }
+.brand-mark span:nth-child(4) { background: var(--accent-deep); }
 .brand-text {
   font-family: "IBM Plex Serif", Georgia, serif;
   font-weight: 600;
@@ -76,7 +76,7 @@
   padding: 4px 0;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--pwc-orange); }
+.nav-links a:hover { color: var(--accent); }
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -84,7 +84,7 @@
   bottom: -22px;
   width: 0;
   height: 3px;
-  background: var(--pwc-orange);
+  background: var(--accent);
   transition: width 0.25s ease;
 }
 .nav-links a:hover::after { width: 100%; }
@@ -120,7 +120,7 @@
 }
 
 .hero-content {
-  background: var(--peach);
+  background: var(--accent-tint);
   padding: 48px;
   display: flex;
   flex-direction: column;
@@ -162,7 +162,7 @@
   font-weight: 500;
   margin-bottom: 14px;
 }
-.hero-link:hover { color: var(--pwc-orange); }
+.hero-link:hover { color: var(--accent); }
 .hero-link svg {
   width: 20px;
   height: 20px;
@@ -191,7 +191,7 @@
   text-decoration: none;
   transition: background 0.2s;
 }
-.hero-social-icon:hover { background: var(--pwc-orange); }
+.hero-social-icon:hover { background: var(--accent); }
 .hero-social-icon svg { width: 16px; height: 16px; }
 
 /* ----- Section structure ------------------------------------------------- */
@@ -203,7 +203,7 @@
 .section-eyebrow {
   font-size: 12px;
   font-weight: 700;
-  color: var(--pwc-orange);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   margin-bottom: 12px;
@@ -265,7 +265,7 @@ footer {
   font-size: 14px;
   transition: color 0.2s;
 }
-.footer-col a:hover { color: var(--pwc-orange); }
+.footer-col a:hover { color: var(--accent); }
 .footer-bottom {
   padding-top: 32px;
   display: flex;
@@ -300,7 +300,7 @@ footer {
 }
 .footer-updated:hover { background: #7E7E7E; }
 .footer-updated:focus-visible {
-  outline: 2px solid var(--pwc-yellow);
+  outline: 2px solid var(--highlight);
   outline-offset: 2px;
 }
 .footer-updated svg {
@@ -341,8 +341,8 @@ body.js-ready .footer-updated[aria-expanded="true"] .footer-updated-text {
   transition: all 0.2s;
 }
 .footer-social a:hover {
-  background: var(--pwc-orange);
-  border-color: var(--pwc-orange);
+  background: var(--accent);
+  border-color: var(--accent);
   color: white;
 }
 .footer-social svg { width: 16px; height: 16px; }

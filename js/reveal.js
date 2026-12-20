@@ -1,5 +1,5 @@
 /**
- * projectReveal.js — Card entrance animation
+ * reveal.js — Card entrance animation
  *
  * Uses IntersectionObserver to add 'is-visible' to each project card, and to
  * every other card marked with the `reveal` class (quick facts, At a glance,
@@ -9,7 +9,7 @@
  * Falls back to immediate reveal in browsers without IntersectionObserver.
  */
 
-export function initProjectReveal() {
+export function initReveal() {
   const cards = document.querySelectorAll('.project-card, .reveal');
   if (!cards.length) return;
 

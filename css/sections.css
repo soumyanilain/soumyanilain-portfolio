@@ -7,7 +7,7 @@
  * The section cards below share the look of the project cards: white with a
  * hairline border, a green border and small lift on hover, pill badges and
  * big serif numbers. Elements with .reveal fade up as they scroll into view
- * (js/projectReveal.js adds .is-visible).
+ * (js/reveal.js adds .is-visible).
  */
 .bio-stat,
 .glance-col,
@@ -25,8 +25,8 @@
 .timeline-card:hover,
 .tech-col:hover {
   transform: translateY(-4px);
-  border-color: var(--pwc-orange);
-  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--pwc-orange-dark) 30%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--accent-dark) 30%, transparent);
 }
 .pill-list {
   display: flex;
@@ -40,7 +40,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--pwc-orange) 25%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
   font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
@@ -55,8 +55,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--peach);
-  color: var(--pwc-orange);
+  background: var(--accent-tint);
+  color: var(--accent);
 }
 .card-icon svg {
   width: 20px;
@@ -77,7 +77,7 @@ body.js-ready .reveal.is-visible {
  * The section cards below share the look of the project cards: white with a
  * hairline border, a green border and small lift on hover, pill badges and
  * big serif numbers. Elements with .reveal fade up as they scroll into view
- * (js/projectReveal.js adds .is-visible).
+ * (js/reveal.js adds .is-visible).
  */
 .bio-stat,
 .glance-col,
@@ -95,8 +95,8 @@ body.js-ready .reveal.is-visible {
 .timeline-card:hover,
 .tech-col:hover {
   transform: translateY(-4px);
-  border-color: var(--pwc-orange);
-  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--pwc-orange-dark) 30%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--accent-dark) 30%, transparent);
 }
 .pill-list {
   display: flex;
@@ -110,7 +110,7 @@ body.js-ready .reveal.is-visible {
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--pwc-orange) 25%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
   font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
@@ -125,8 +125,8 @@ body.js-ready .reveal.is-visible {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--peach);
-  color: var(--pwc-orange);
+  background: var(--accent-tint);
+  color: var(--accent);
 }
 .card-icon svg {
   width: 20px;
@@ -191,7 +191,7 @@ body.js-ready .reveal.is-visible {
   font-size: 30px;
   line-height: 1.1;
   font-weight: 600;
-  color: var(--pwc-orange);
+  color: var(--accent);
   white-space: nowrap;
 }
 .bio-stat-label {
@@ -204,14 +204,14 @@ body.js-ready .reveal.is-visible {
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  background: var(--peach);
+  background: var(--accent-tint);
 }
 .bio-open-title {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--pwc-orange-dark);
+  color: var(--accent-dark);
 }
 
 /* ----- At a glance cards ------------------------------------------------- */
@@ -260,7 +260,7 @@ body.js-ready .reveal.is-visible {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--peach);
+  background: var(--accent-tint);
 }
 /* Tint the check with the theme color: mask the icon, keep the peach circle */
 .glance-checks li::after {
@@ -270,7 +270,7 @@ body.js-ready .reveal.is-visible {
   top: 13px;
   width: 20px;
   height: 20px;
-  background: var(--pwc-orange);
+  background: var(--accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
@@ -290,8 +290,8 @@ body.js-ready .reveal.is-visible {
   margin-top: 8px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--peach);
-  color: var(--pwc-orange-dark);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
   font-size: 12px;
   font-weight: 600;
 }
@@ -342,7 +342,7 @@ body.js-ready .reveal.is-visible {
   top: calc(var(--dot-y) + var(--dot) / 2);
   bottom: calc(-1 * (var(--dot-y) + var(--dot) / 2));
   width: 2px;
-  background: color-mix(in srgb, var(--pwc-orange) 35%, var(--line));
+  background: color-mix(in srgb, var(--accent) 35%, var(--line));
 }
 .timeline-item:last-child::after { display: none; }
 
@@ -356,17 +356,17 @@ body.js-ready .reveal.is-visible {
   height: var(--dot);
   border-radius: 50%;
   background: var(--bg-soft);
-  border: 2px solid var(--pwc-orange);
+  border: 2px solid var(--accent);
   z-index: 1;
 }
 .timeline-item.is-current::before {
-  background: var(--pwc-orange);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--pwc-orange) 18%, transparent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .timeline-date {
   font-size: 13px;
   font-weight: 700;
-  color: var(--pwc-orange);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -386,7 +386,7 @@ body.js-ready .reveal.is-visible {
   line-height: 1.3;
   color: var(--ink);
 }
-.timeline-card:hover .timeline-role { color: var(--pwc-orange); }
+.timeline-card:hover .timeline-role { color: var(--accent); }
 .timeline-badge {
   display: inline-flex;
   align-items: center;
@@ -395,8 +395,8 @@ body.js-ready .reveal.is-visible {
   margin-top: 3px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--peach);
-  color: var(--pwc-orange-dark);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
   font-size: 12px;
   font-weight: 600;
 }
@@ -405,7 +405,7 @@ body.js-ready .reveal.is-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--pwc-orange);
+  background: var(--accent);
 }
 .timeline-company {
   font-size: 15px;
@@ -456,14 +456,14 @@ body.js-ready .reveal.is-visible {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.project-filter:hover { border-color: var(--pwc-orange); }
+.project-filter:hover { border-color: var(--accent); }
 .project-filter:focus-visible {
-  outline: 2px solid var(--pwc-orange);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .project-filter.is-active {
-  background: var(--pwc-orange);
-  border-color: var(--pwc-orange);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #FFFFFF;
 }
 .project-filter-count {
@@ -497,8 +497,8 @@ body.js-ready .reveal.is-visible {
 .project-card[hidden] { display: none !important; }
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: var(--pwc-orange);
-  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--pwc-orange-dark) 30%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--accent-dark) 30%, transparent);
 }
 
 /*
@@ -526,7 +526,7 @@ body.js-ready .project-card.is-visible {
   flex-shrink: 0;
   height: 210px;
   padding: 22px 0 0 22px;
-  background: var(--peach);
+  background: var(--accent-tint);
   overflow: hidden;
   text-decoration: none;
 }
@@ -536,7 +536,7 @@ body.js-ready .project-card.is-visible {
   height: 100%;
   background: #FFFFFF;
   border-radius: 8px 0 0 0;
-  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--pwc-orange-dark) 55%, transparent);
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent-dark) 55%, transparent);
   overflow: hidden;
 }
 .project-shot-bar {
@@ -592,7 +592,7 @@ body.js-ready .project-card.is-visible {
   font-size: 26px;
   line-height: 1;
   font-weight: 500;
-  color: var(--pwc-orange);
+  color: var(--accent);
 }
 .project-cats {
   flex: 1;
@@ -601,7 +601,7 @@ body.js-ready .project-card.is-visible {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pwc-orange);
+  color: var(--accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -612,8 +612,8 @@ body.js-ready .project-card.is-visible {
   gap: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--peach);
-  color: var(--pwc-orange-dark);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -623,7 +623,7 @@ body.js-ready .project-card.is-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--pwc-orange);
+  background: var(--accent);
 }
 .project-title {
   margin: 0;
@@ -634,7 +634,7 @@ body.js-ready .project-card.is-visible {
   color: var(--ink);
   transition: color 0.3s ease;
 }
-.project-card:hover .project-title { color: var(--pwc-orange); }
+.project-card:hover .project-title { color: var(--accent); }
 .project-type {
   margin: -8px 0 0;
   font-size: 13px;
@@ -658,7 +658,7 @@ body.js-ready .project-card.is-visible {
   font-size: 32px;
   line-height: 1.1;
   font-weight: 600;
-  color: var(--pwc-orange);
+  color: var(--accent);
 }
 .project-metric-label {
   font-size: 13px;
@@ -680,8 +680,8 @@ body.js-ready .project-card.is-visible {
   transition: background 0.25s ease, color 0.25s ease;
 }
 .project-card:hover .project-tag {
-  background: var(--peach);
-  color: var(--pwc-orange-dark);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
 }
 
 /* Live demo + GitHub links, pinned to the bottom of the card */
@@ -699,7 +699,7 @@ body.js-ready .project-card.is-visible {
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--pwc-orange);
+  color: var(--accent);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -724,35 +724,9 @@ body.js-ready .project-card.is-visible {
 }
 .project-card:hover .project-link svg { transform: translateX(4px); }
 .project-link.secondary { color: var(--ink-soft); }
-.project-link.secondary:hover { color: var(--pwc-orange); }
+.project-link.secondary:hover { color: var(--accent); }
 .project-link.secondary svg { width: 14px; height: 14px; }
 .project-card:hover .project-link.secondary svg { transform: none; }
-
-/* Tablet: two columns. Phone: one column, rows sized to their own content */
-@media (max-width: 960px) {
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-  }
-  .project-toolbar { margin-top: -24px; }
-  .project-filters { gap: 8px; }
-  .project-filter { padding: 0 14px; }
-}
-
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  body.js-ready .project-card,
-  body.js-ready .project-card.is-visible {
-    opacity: 1;
-    animation: none;
-  }
-  .project-card,
-  .project-card:hover,
-  .project-card:hover .project-shot img { transform: none; }
-}
 
 /* ----- Tech stack -------------------------------------------------------- */
 .tech-stack {
@@ -777,7 +751,7 @@ body.js-ready .project-card.is-visible {
   gap: 12px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--pwc-orange);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -797,8 +771,8 @@ body.js-ready .project-card.is-visible {
   transition: background 0.25s ease, color 0.25s ease;
 }
 .tech-col:hover li {
-  background: var(--peach);
-  color: var(--pwc-orange-dark);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
 }
 /* ----- Contact CTA section ----------------------------------------------- */
 .contact-cta {
@@ -812,7 +786,7 @@ body.js-ready .project-card.is-visible {
   gap: 56px;
   align-items: center;
   padding: 56px;
-  background: var(--peach);
+  background: var(--accent-tint);
 }
 .contact-cta h2 {
   font-family: "IBM Plex Serif", Georgia, serif;
@@ -834,7 +808,7 @@ body.js-ready .project-card.is-visible {
   gap: 16px;
   padding: 32px;
   background: var(--bg);
-  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--pwc-orange-dark) 40%, transparent);
+  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--accent-dark) 40%, transparent);
 }
 .contact-card .cta-btn {
   display: flex;
@@ -856,62 +830,9 @@ body.js-ready .project-card.is-visible {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.contact-email:hover { color: var(--pwc-orange); }
+.contact-email:hover { color: var(--accent); }
 .contact-card .cta-actions {
   justify-content: center;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-
-/* ----- Section cards on smaller screens ---------------------------------- */
-@media (max-width: 1100px) {
-  .bio-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .bio-aside { position: static; }
-  .bio-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 960px) {
-  .at-glance-grid { grid-template-columns: minmax(0, 1fr); }
-  .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-cta { padding: 60px 24px; }
-  .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px; }
-}
-@media (max-width: 720px) {
-  .bio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .timeline-item {
-    --rail: 8px;
-    --dot-y: 3px;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
-    padding-left: 36px;
-    padding-bottom: 28px;
-  }
-  .timeline-item > .timeline-date {
-    grid-column: 1;
-    text-align: left;
-    padding-top: 0;
-    margin-bottom: 10px;
-  }
-  .timeline-card { grid-column: 1; }
-  .timeline-card { padding: 20px; }
-  .timeline-head { flex-wrap: wrap; }
-}
-@media (max-width: 540px) {
-  .bio-stat { padding: 16px; }
-  .bio-stat-value { font-size: 26px; }
-  .project-cats { white-space: normal; }
-  .tech-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-cta { padding: 48px 16px; }
-  .contact-panel { padding: 28px 20px; }
-  .contact-card { padding: 24px; }
-  .glance-col, .tech-col { padding: 24px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.js-ready .reveal,
-  body.js-ready .reveal.is-visible { opacity: 1; animation: none; }
-  .bio-stat:hover,
-  .glance-col:hover,
-  .timeline-card:hover,
-  .tech-col:hover { transform: none; }
-}
-

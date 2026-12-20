@@ -103,12 +103,20 @@
 </head>
 <body>
 
+  <!-- Icons used more than once on the page. Each <svg><use href="#icon-..."/></svg> draws one of these. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6V14c0-1.5 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4v6.5H8.6V7.6h3.4V9c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v7.7zM4.6 6.1c-1.2 0-2.1-1-2.1-2.1S3.4 1.9 4.6 1.9c1.2 0 2.1 1 2.1 2.1S5.8 6.1 4.6 6.1zM6.4 20.4H2.8V7.6h3.6v12.8zM22.2 0H1.8C.8 0 0 .7 0 1.7v20.7C0 23.3.8 24 1.8 24h20.4c1 0 1.8-.7 1.8-1.7V1.7C24 .7 23.2 0 22.2 0z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
   <!-- Scroll progress bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-fill" id="scrollProgressFill"></div>
   </div>
 
-  <!-- PwC-style 4-color accent strip -->
+  <!-- 4-color accent strip along the top of the page -->
   <div class="accent-bar"></div>
 
   <!-- Top navigation -->
@@ -169,7 +177,7 @@
       </p>
 
       <a href="mailto:soumyanilain@gmail.com" class="hero-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-mail"/></svg>
         <span>Contact</span>
       </a>
 
@@ -180,10 +188,10 @@
 
       <div class="hero-socials">
         <a href="https://www.linkedin.com/in/soumyanilain" class="hero-social-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.6V14c0-1.5 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4v6.5H8.6V7.6h3.4V9c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v7.7zM4.6 6.1c-1.2 0-2.1-1-2.1-2.1S3.4 1.9 4.6 1.9c1.2 0 2.1 1 2.1 2.1S5.8 6.1 4.6 6.1zM6.4 20.4H2.8V7.6h3.6v12.8zM22.2 0H1.8C.8 0 0 .7 0 1.7v20.7C0 23.3.8 24 1.8 24h20.4c1 0 1.8-.7 1.8-1.7V1.7C24 .7 23.2 0 22.2 0z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-linkedin"/></svg>
         </a>
         <a href="https://github.com/soumyanilain" class="hero-social-icon" aria-label="GitHub" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-github"/></svg>
         </a>
       </div>
     </div>
@@ -229,7 +237,7 @@
           <aside class="bio-aside" aria-label="Quick facts">
             <div class="bio-stats">
               <div class="bio-stat reveal"><span class="bio-stat-value">3 yrs</span><span class="bio-stat-label">building production software at PwC</span></div>
-              <div class="bio-stat reveal"><span class="bio-stat-value">6</span><span class="bio-stat-label">live projects, all deployed</span></div>
+              <div class="bio-stat reveal"><span class="bio-stat-value" data-project-count>6</span><span class="bio-stat-label">live projects, all deployed</span></div>
               <div class="bio-stat reveal"><span class="bio-stat-value">May 2027</span><span class="bio-stat-label">MS Computer Science, UNC Charlotte</span></div>
               <div class="bio-stat reveal"><span class="bio-stat-value">2</span><span class="bio-stat-label">cloud certifications: AWS and Azure</span></div>
             </div>
@@ -411,10 +419,10 @@
             <div class="project-links">
               <a href="https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io" class="project-link" target="_blank" rel="noopener" aria-label="Resume Matcher: live demo">
                 Live demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
               <a href="https://github.com/soumyanilain/resume-job-matcher-spark" class="project-link secondary" target="_blank" rel="noopener" aria-label="Resume Matcher GitHub repo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
                 GitHub
               </a>
             </div>
@@ -450,10 +458,10 @@
             <div class="project-links">
               <a href="https://notebooklm-clone-wbot2pofva-uc.a.run.app" class="project-link" target="_blank" rel="noopener" aria-label="Sourcebook — NotebookLM Clone: live demo">
                 Live demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
               <a href="https://github.com/soumyanilain/notebooklm-clone" class="project-link secondary" target="_blank" rel="noopener" aria-label="Sourcebook — NotebookLM Clone GitHub repo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
                 GitHub
               </a>
             </div>
@@ -488,10 +496,10 @@
             <div class="project-links">
               <a href="https://huggingface.co/spaces/soumyanilain/MotionLCM" class="project-link" target="_blank" rel="noopener" aria-label="MotionLCM: live demo">
                 Live demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
               <a href="https://github.com/soumyanilain/MotionLCM" class="project-link secondary" target="_blank" rel="noopener" aria-label="MotionLCM GitHub repo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
                 GitHub
               </a>
             </div>
@@ -527,10 +535,10 @@
             <div class="project-links">
               <a href="https://matchtara.netlify.app/" class="project-link" target="_blank" rel="noopener" aria-label="MatchTARA: live demo">
                 Live demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
               <a href="https://github.com/soumyanilain/MatchTARA" class="project-link secondary" target="_blank" rel="noopener" aria-label="MatchTARA GitHub repo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
                 GitHub
               </a>
             </div>
@@ -564,10 +572,10 @@
             <div class="project-links">
               <a href="https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis" class="project-link" target="_blank" rel="noopener" aria-label="Netflix Viewing Behavior: dashboard">
                 Dashboard
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
               <a href="https://github.com/soumyanilain/netflix-viewing-behavior-analysis" class="project-link secondary" target="_blank" rel="noopener" aria-label="Netflix Viewing Behavior GitHub repo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
                 GitHub
               </a>
             </div>
@@ -601,7 +609,7 @@
             <div class="project-links">
               <a href="https://public.tableau.com/app/profile/soumyanil.ain/vizzes" class="project-link" target="_blank" rel="noopener" aria-label="Tableau Portfolio: tableau public">
                 Tableau Public
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </a>
             </div>
           </div>
@@ -709,15 +717,15 @@
         <div class="contact-card">
           <a href="mailto:soumyanilain@gmail.com" class="cta-btn">
             Email me
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </a>
           <a href="mailto:soumyanilain@gmail.com" class="contact-email">soumyanilain@gmail.com</a>
           <div class="cta-actions">
             <a href="https://github.com/soumyanilain" class="cta-icon" aria-label="GitHub" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-github"/></svg>
             </a>
             <a href="https://www.linkedin.com/in/soumyanilain" class="cta-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.6V14c0-1.5 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4v6.5H8.6V7.6h3.4V9c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v7.7zM4.6 6.1c-1.2 0-2.1-1-2.1-2.1S3.4 1.9 4.6 1.9c1.2 0 2.1 1 2.1 2.1S5.8 6.1 4.6 6.1zM6.4 20.4H2.8V7.6h3.6v12.8zM22.2 0H1.8C.8 0 0 .7 0 1.7v20.7C0 23.3.8 24 1.8 24h20.4c1 0 1.8-.7 1.8-1.7V1.7C24 .7 23.2 0 22.2 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-linkedin"/></svg>
             </a>
           </div>
         </div>
@@ -772,13 +780,13 @@
         </div>
         <div class="footer-social">
           <a href="https://github.com/soumyanilain" aria-label="GitHub" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-github"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/soumyanilain" aria-label="LinkedIn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.6V14c0-1.5 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4v6.5H8.6V7.6h3.4V9c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v7.7zM4.6 6.1c-1.2 0-2.1-1-2.1-2.1S3.4 1.9 4.6 1.9c1.2 0 2.1 1 2.1 2.1S5.8 6.1 4.6 6.1zM6.4 20.4H2.8V7.6h3.6v12.8zM22.2 0H1.8C.8 0 0 .7 0 1.7v20.7C0 23.3.8 24 1.8 24h20.4c1 0 1.8-.7 1.8-1.7V1.7C24 .7 23.2 0 22.2 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-linkedin"/></svg>
           </a>
           <a href="mailto:soumyanilain@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-mail"/></svg>
           </a>
         </div>
       </div>

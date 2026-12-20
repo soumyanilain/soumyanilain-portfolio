@@ -8,6 +8,8 @@
  *
  * The button row ships with the `hidden` attribute, so visitors without
  * JavaScript never see buttons that do nothing. This module reveals it.
+ * It also fills in any element marked `data-project-count` (the "live
+ * projects" number in About) with the number of project cards.
  */
 
 export function initProjectFilter() {
@@ -20,6 +22,9 @@ export function initProjectFilter() {
   const total = cards.length;
   const categoriesOf = (card) => (card.dataset.categories || '').split(/\s+/).filter(Boolean);
   const matches = (card, filter) => filter === 'all' || categoriesOf(card).includes(filter);
+
+  // Keep the About "live projects" number in step with the cards
+  document.querySelectorAll('[data-project-count]').forEach((el) => { el.textContent = total; });
 
   // Fill in the number on each button
   buttons.forEach((button) => {
