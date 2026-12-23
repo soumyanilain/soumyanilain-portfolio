@@ -4,7 +4,8 @@
  * Exports a single async getResponse({ messages }) function that dispatches
  * to one of three backends based on CHAT_CONFIG.mode:
  *
- *   • 'proxy'    — POST to your own backend (recommended in production)
+ *   • 'proxy'    — POST to the Netlify Function (used on the live site); falls
+ *                  back to the local answers if it fails
  *   • 'direct'   — Call Anthropic directly from the browser (dev only)
  *   • 'fallback' — Local rule-based responses (no API calls)
  */
@@ -87,21 +88,27 @@ async function callDirect(messages) {
     .join('\n');
 }
 
-// ----- Backend proxy call (browser → your backend → Anthropic) ------------
+// ----- Backend proxy call (browser → Netlify Function → Groq) -------------
 async function callProxy(messages) {
-  const res = await fetch(CHAT_CONFIG.proxyEndpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages })
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Proxy error ${res.status}: ${err.slice(0, 200)}`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHAT_CONFIG.proxyTimeoutMs || 20000);
+  try {
+    const res = await fetch(CHAT_CONFIG.proxyEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages }),
+      signal: controller.signal
+    });
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`Proxy error ${res.status}: ${err.slice(0, 200)}`);
+    }
+    const data = await res.json();
+    if (!data.reply) throw new Error('Proxy returned an empty reply');
+    return data.reply;
+  } finally {
+    clearTimeout(timer);
   }
-
-  const data = await res.json();
-  return data.reply || '';
 }
 
 // ----- Public dispatcher --------------------------------------------------
@@ -119,7 +126,13 @@ export async function getResponse({ messages }) {
       return callDirect(messages);
 
     case 'proxy':
-      return callProxy(messages);
+      try {
+        return await callProxy(messages);
+      } catch (err) {
+        // No key yet, Groq down, or the site opened without Netlify: keep answering
+        console.warn('[chat] AI proxy unavailable, using keyword answers:', err.message);
+        return localFallback(userText);
+      }
 
     case 'fallback':
     default:

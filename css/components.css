@@ -42,10 +42,11 @@
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
-  background: white;
+  background: var(--bg);
   padding: 14px;
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   border: 1px solid var(--line);
   opacity: 0;
@@ -66,7 +67,7 @@
   right: 14px;
   width: 12px;
   height: 12px;
-  background: white;
+  background: var(--bg);
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
   transform: rotate(45deg);
@@ -75,7 +76,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid white;
+  border: 2px solid var(--bg);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   box-shadow: 0 0 0 1px var(--line);
@@ -100,11 +101,39 @@
   border-right: 2px solid white;
   border-bottom: 2px solid white;
 }
-.theme-swatch[data-theme="orange"]   { background: #D04A02; }
+.theme-swatch[data-theme="orange"]   { background: #B94202; }
 .theme-swatch[data-theme="blue"]     { background: #0F4C81; }
 .theme-swatch[data-theme="forest"]   { background: #1B5E3F; }
 .theme-swatch[data-theme="burgundy"] { background: #8B2635; }
 .theme-swatch[data-theme="charcoal"] { background: #2D2D2D; }
+
+/* Row of color swatches, then the Auto / Light / Dark switch under it */
+.theme-swatches {
+  display: flex;
+  gap: 10px;
+}
+.theme-modes {
+  display: flex;
+  border: 1px solid var(--line);
+}
+.theme-mode {
+  flex: 1;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.theme-mode + .theme-mode { border-left: 1px solid var(--line); }
+.theme-mode:hover { color: var(--accent); }
+.theme-mode[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 
 /* ----- Scroll progress bar (top of viewport) ----------------------------- */
 .scroll-progress {
@@ -133,7 +162,7 @@
   width: 48px;
   height: 48px;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   border: none;
   cursor: pointer;
   display: inline-flex;
@@ -174,7 +203,7 @@
 }
 .cta-btn {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 14px 32px;
   font-size: 15px;
   font-weight: 600;
@@ -191,14 +220,14 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--bg);
   color: var(--ink);
   text-decoration: none;
   transition: all 0.2s;
 }
 .cta-icon:hover {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 .cta-icon svg {

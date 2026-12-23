@@ -23,11 +23,15 @@
   --accent-tint: #E2EBD5;   /* pale tint of the accent: badges, icon circles, panels */
   --footer: #2D2D2D;
   --footer-text: #B5B5B5;
+
+  /* Derived colors (dark mode changes these too) */
+  --on-accent: #FFFFFF;              /* text and icons on accent-colored buttons */
+  --shadow-tint: var(--accent-dark); /* color of the soft card shadows */
 }
 
 /* ----- Theme variants (override accent palette) -------------------------- */
 [data-theme="orange"] {
-  --accent: #D04A02;
+  --accent: #B94202;  /* darkened from #D04A02 so small orange text passes contrast checks */
   --accent-dark: #A93B00;
   --highlight: #FFB600;
   --accent-light: #E27588;
@@ -65,6 +69,58 @@
   --accent-light: #777777;
   --accent-deep: #1A1A1A;
   --accent-tint: #EFEFEF;
+}
+
+/* ----- Dark mode --------------------------------------------------------- */
+/*
+ * <html data-mode="dark"> is set before the page paints by the small script
+ * in <head> (from the visitor's saved choice, or their system setting), and
+ * kept up to date by js/themePicker.js. The block below swaps the neutrals
+ * and gives the default Forest theme lighter accents that read on dark
+ * backgrounds; the theme blocks after it do the same for the other themes.
+ */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --ink: #ECEEF0;
+  --ink-soft: #C5CAD0;
+  --body: #9BA3AB;
+  --line: #2E3338;
+  --line-soft: #24282D;
+  --bg: #15181B;
+  --bg-soft: #1B1F23;
+  --footer: #0E1013;
+  --footer-text: #9AA0A6;
+  --on-accent: #101214;
+  --shadow-tint: #000000;
+
+  --accent: #6FC497;
+  --accent-dark: #A6DEBF;
+  --accent-deep: #3F7A5A;
+  --accent-tint: #1D3328;
+}
+:root[data-mode="dark"][data-theme="orange"] {
+  --accent: #FF8F52;
+  --accent-dark: #FFBC94;
+  --accent-deep: #A0503F;
+  --accent-tint: #3B2517;
+}
+:root[data-mode="dark"][data-theme="blue"] {
+  --accent: #6FAEE8;
+  --accent-dark: #A9CDF2;
+  --accent-deep: #3D6A9E;
+  --accent-tint: #172A3D;
+}
+:root[data-mode="dark"][data-theme="burgundy"] {
+  --accent: #EA8595;
+  --accent-dark: #F5B3BE;
+  --accent-deep: #8A3A47;
+  --accent-tint: #3A1D23;
+}
+:root[data-mode="dark"][data-theme="charcoal"] {
+  --accent: #D4D4D4;
+  --accent-dark: #F0F0F0;
+  --accent-deep: #5A5A5A;
+  --accent-tint: #2A2D30;
 }
 
 /* ----- Reset ------------------------------------------------------------- */

@@ -1,27 +1,35 @@
 /**
- * themePicker.js — Color theme selector
+ * themePicker.js — Color theme and light/dark mode selector
  *
- * Toggles a dropdown of color swatches in the top nav. Sets `data-theme` on
- * <html>, which CSS uses to swap accent colors site-wide. Choice persists via
- * localStorage under the key 'portfolio-theme'.
+ * Toggles the dropdown behind the palette button in the top nav. It holds:
+ *   • five color swatches, which set `data-theme` on <html> (CSS swaps the
+ *     accent colors), saved in localStorage as 'portfolio-theme'
+ *   • an Auto / Light / Dark switch, which sets `data-mode` on <html> (CSS
+ *     swaps to the dark palette), saved as 'portfolio-mode'. Auto follows the
+ *     visitor's device setting and updates live if it changes.
+ *
+ * The inline script in <head> applies both before the page paints; this
+ * module takes over after load.
  */
 
-const STORAGE_KEY = 'portfolio-theme';
+const THEME_KEY = 'portfolio-theme';
+const MODE_KEY = 'portfolio-mode';
 const DEFAULT_THEME = 'forest';
+const MODES = ['auto', 'light', 'dark'];
 
-function getSavedTheme() {
+function load(key) {
   try {
-    return localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
+    return localStorage.getItem(key);
   } catch {
-    return DEFAULT_THEME;
+    return null; /* localStorage may be disabled in private windows */
   }
 }
 
-function saveTheme(name) {
+function save(key, value) {
   try {
-    localStorage.setItem(STORAGE_KEY, name);
+    localStorage.setItem(key, value);
   } catch {
-    /* localStorage may be disabled in private windows — silently ignore */
+    /* ignore */
   }
 }
 
@@ -31,22 +39,43 @@ export function initThemePicker() {
   if (!toggle || !options) return;
 
   const swatches = options.querySelectorAll('.theme-swatch');
+  const modeButtons = options.querySelectorAll('.theme-mode');
   const root = document.documentElement;
+  const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function applyTheme(name) {
-    if (!name || name === DEFAULT_THEME) {
+    const theme = name || DEFAULT_THEME;
+    if (theme === DEFAULT_THEME) {
       root.removeAttribute('data-theme');
     } else {
-      root.setAttribute('data-theme', name);
+      root.setAttribute('data-theme', theme);
     }
-    swatches.forEach(sw => {
-      sw.classList.toggle('active', sw.dataset.theme === (name || DEFAULT_THEME));
-    });
-    saveTheme(name || DEFAULT_THEME);
+    swatches.forEach((sw) => sw.classList.toggle('active', sw.dataset.theme === theme));
+    save(THEME_KEY, theme);
   }
 
-  // Apply saved theme on load
-  applyTheme(getSavedTheme());
+  let mode = MODES.includes(load(MODE_KEY)) ? load(MODE_KEY) : 'auto';
+  function applyMode(next) {
+    mode = next;
+    const dark = mode === 'dark' || (mode === 'auto' && Boolean(systemDark && systemDark.matches));
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    modeButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.modeOption === mode)));
+    save(MODE_KEY, mode);
+  }
+
+  function close() {
+    options.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  // Apply saved choices on load
+  applyTheme(load(THEME_KEY));
+  applyMode(mode);
+
+  // In Auto, follow the device if it switches between light and dark
+  systemDark?.addEventListener?.('change', () => {
+    if (mode === 'auto') applyMode('auto');
+  });
 
   // Toggle dropdown
   toggle.addEventListener('click', (e) => {
@@ -55,25 +84,25 @@ export function initThemePicker() {
     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
-  // Swatch click
-  swatches.forEach(sw => {
+  // Swatch and mode clicks
+  swatches.forEach((sw) => {
     sw.addEventListener('click', (e) => {
       e.stopPropagation();
       applyTheme(sw.dataset.theme);
-      options.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+      close();
+    });
+  });
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyMode(btn.dataset.modeOption);
+      close();
     });
   });
 
   // Close on outside click or Escape
-  document.addEventListener('click', () => {
-    options.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  });
+  document.addEventListener('click', close);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      options.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
+    if (e.key === 'Escape') close();
   });
 }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found | Soumyanil Ain</title>
+  <meta name="description" content="This page doesn’t exist on Soumyanil Ain’s portfolio. Head back to the homepage to see his experience and projects." />
+  <meta name="robots" content="noindex" />
+  <!--
+    Netlify shows this page for any address that doesn't exist, at any depth
+    (/old-page, /a/b/c ...), so every link and file below starts with "/".
+  -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+
+  <!-- Same saved color theme and light/dark mode as the homepage, applied before paint -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme, mode;
+      try { theme = localStorage.getItem('portfolio-theme'); mode = localStorage.getItem('portfolio-mode'); } catch (e) {}
+      if (theme && theme !== 'forest') root.setAttribute('data-theme', theme);
+      if (mode !== 'light' && mode !== 'dark') {
+        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-mode', mode);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <style>
+    /* 404 page only: one tinted panel in the middle of the screen */
+    .notfound {
+      min-height: calc(100vh - 6px - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      background: var(--bg-soft);
+    }
+    .notfound-panel {
+      width: 100%;
+      max-width: 720px;
+      padding: 56px;
+      background: var(--accent-tint);
+    }
+    .notfound-code {
+      display: block;
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 88px;
+      line-height: 1;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .notfound h1 {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .notfound p {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
+    }
+    .notfound-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+    }
+    .notfound-actions .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .notfound-actions .cta-btn svg { width: 16px; height: 16px; }
+    .notfound-link {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .notfound-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 540px) {
+      .notfound-panel { padding: 32px 24px; }
+      .notfound-code { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-inner">
+      <a href="/" class="brand" aria-label="Soumyanil Ain — home">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="brand-text">Soumyanil Ain</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="notfound">
+    <div class="notfound-panel">
+      <span class="notfound-code" aria-hidden="true">404</span>
+      <h1>This page doesn’t exist.</h1>
+      <p>The link may be broken, or the page may have moved. Everything on this site lives on a single page, so the homepage is the best place to start.</p>
+      <div class="notfound-actions">
+        <a href="/" class="cta-btn">
+          Back to the homepage
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="/#projects" class="notfound-link">See projects</a>
+        <a href="/#contact" class="notfound-link">Contact</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

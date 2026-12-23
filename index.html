@@ -6,8 +6,10 @@
   <meta name="description" content="Soumyanil Ain — Software Engineer and MS Computer Science student at UNC Charlotte. Full-stack engineer with three years of production experience at PwC." />
   <title>Soumyanil Ain | Software Engineer</title>
 
-  <link rel="icon" type="image/png" href="assets/profile.jpg" />
-  <link rel="apple-touch-icon" href="assets/profile.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 
   <!-- Search engines -->
   <link rel="canonical" href="https://soumyanilain-portfolio.netlify.app/" />
@@ -20,14 +22,18 @@
   <meta property="og:title" content="Soumyanil Ain | Software Engineer" />
   <meta property="og:description" content="Soumyanil Ain — Software Engineer and MS Computer Science student at UNC Charlotte. Full-stack engineer with three years of production experience at PwC." />
   <meta property="og:url" content="https://soumyanilain-portfolio.netlify.app/" />
-  <meta property="og:image" content="https://soumyanilain-portfolio.netlify.app/assets/profile.jpg" />
-  <meta property="og:image:alt" content="Portrait of Soumyanil Ain" />
+  <meta property="og:image" content="https://soumyanilain-portfolio.netlify.app/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Soumyanil Ain, Software Engineer and MS Computer Science student, seeking 2027 New Grad and Spring 2027 Co-op roles" />
   <meta property="profile:first_name" content="Soumyanil" />
   <meta property="profile:last_name" content="Ain" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Soumyanil Ain | Software Engineer" />
   <meta name="twitter:description" content="Soumyanil Ain — Software Engineer and MS Computer Science student at UNC Charlotte. Full-stack engineer with three years of production experience at PwC." />
-  <meta name="twitter:image" content="https://soumyanilain-portfolio.netlify.app/assets/profile.jpg" />
+  <meta name="twitter:image" content="https://soumyanilain-portfolio.netlify.app/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Soumyanil Ain, Software Engineer and MS Computer Science student" />
 
   <!-- Structured data: tells Google this page is Soumyanil Ain's profile and links his other profiles -->
   <script type="application/ld+json">
@@ -89,6 +95,20 @@
   </script>
 
   <!-- Fonts -->
+  <!-- Apply the saved color theme and light/dark mode before the page paints, so it never flashes.
+       js/themePicker.js keeps them up to date after load. -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme, mode;
+      try { theme = localStorage.getItem('portfolio-theme'); mode = localStorage.getItem('portfolio-mode'); } catch (e) {}
+      if (theme && theme !== 'forest') root.setAttribute('data-theme', theme);
+      if (mode !== 'light' && mode !== 'dark') {
+        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-mode', mode);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -108,6 +128,7 @@
     <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6V14c0-1.5 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4v6.5H8.6V7.6h3.4V9c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v7.7zM4.6 6.1c-1.2 0-2.1-1-2.1-2.1S3.4 1.9 4.6 1.9c1.2 0 2.1 1 2.1 2.1S5.8 6.1 4.6 6.1zM6.4 20.4H2.8V7.6h3.6v12.8zM22.2 0H1.8C.8 0 0 .7 0 1.7v20.7C0 23.3.8 24 1.8 24h20.4c1 0 1.8-.7 1.8-1.7V1.7C24 .7 23.2 0 22.2 0z"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   </svg>
 
@@ -138,7 +159,7 @@
       </ul>
 
       <div class="theme-picker">
-        <button class="theme-toggle" id="themeToggle" aria-label="Change theme color" aria-expanded="false">
+        <button class="theme-toggle" id="themeToggle" aria-label="Change color theme and light or dark mode" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
             <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
@@ -147,12 +168,19 @@
             <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
           </svg>
         </button>
-        <div class="theme-options" id="themeOptions" role="menu">
-          <button class="theme-swatch" data-theme="orange" aria-label="Orange theme" title="Orange"></button>
-          <button class="theme-swatch" data-theme="blue" aria-label="Blue theme" title="Blue"></button>
-          <button class="theme-swatch" data-theme="forest" aria-label="Forest theme" title="Forest"></button>
-          <button class="theme-swatch" data-theme="burgundy" aria-label="Burgundy theme" title="Burgundy"></button>
-          <button class="theme-swatch" data-theme="charcoal" aria-label="Charcoal theme" title="Charcoal"></button>
+        <div class="theme-options" id="themeOptions">
+          <div class="theme-swatches" role="group" aria-label="Color theme">
+            <button class="theme-swatch" data-theme="orange" aria-label="Orange theme" title="Orange"></button>
+            <button class="theme-swatch" data-theme="blue" aria-label="Blue theme" title="Blue"></button>
+            <button class="theme-swatch" data-theme="forest" aria-label="Forest theme" title="Forest"></button>
+            <button class="theme-swatch" data-theme="burgundy" aria-label="Burgundy theme" title="Burgundy"></button>
+            <button class="theme-swatch" data-theme="charcoal" aria-label="Charcoal theme" title="Charcoal"></button>
+          </div>
+          <div class="theme-modes" role="group" aria-label="Light or dark mode">
+            <button class="theme-mode" data-mode-option="auto" aria-pressed="true" title="Follow your device setting">Auto</button>
+            <button class="theme-mode" data-mode-option="light" aria-pressed="false">Light</button>
+            <button class="theme-mode" data-mode-option="dark" aria-pressed="false">Dark</button>
+          </div>
         </div>
       </div>
     </div>
@@ -161,7 +189,10 @@
   <!-- HERO -->
   <header class="hero">
     <div class="hero-photo">
-      <img src="assets/profile.jpg" alt="Soumyanil Ain" />
+      <picture>
+        <source type="image/webp" srcset="assets/profile-560.webp 560w, assets/profile-880.webp 880w, assets/profile-1122.webp 1122w" sizes="(max-width: 960px) 100vw, 440px" />
+        <img src="assets/profile.jpg" alt="Soumyanil Ain" width="1122" height="1402" fetchpriority="high" />
+      </picture>
     </div>
     <div class="hero-content">
       <h1>Soumyanil Ain</h1>
@@ -394,7 +425,7 @@
           <a class="project-shot" href="https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">resume-matcher · azurecontainerapps.io</span></div>
-              <img src="assets/projects/resume-matcher.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/resume-matcher.webp" srcset="assets/projects/resume-matcher-640.webp 640w, assets/projects/resume-matcher.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -416,6 +447,7 @@
               <span class="project-tag">Streaming</span>
               <span class="project-tag">Azure</span>
             </div>
+            <p class="project-wake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"/></svg>Sleeps when idle, so the first load can take up to a minute.</p>
             <div class="project-links">
               <a href="https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io" class="project-link" target="_blank" rel="noopener" aria-label="Resume Matcher: live demo">
                 Live demo
@@ -433,7 +465,7 @@
           <a class="project-shot" href="https://notebooklm-clone-wbot2pofva-uc.a.run.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">notebooklm-clone · run.app</span></div>
-              <img src="assets/projects/sourcebook.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/sourcebook.webp" srcset="assets/projects/sourcebook-640.webp 640w, assets/projects/sourcebook.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -455,6 +487,7 @@
               <span class="project-tag">ChromaDB</span>
               <span class="project-tag">Cloud Run</span>
             </div>
+            <p class="project-wake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"/></svg>Sleeps when idle, so the first load can take about 20 seconds.</p>
             <div class="project-links">
               <a href="https://notebooklm-clone-wbot2pofva-uc.a.run.app" class="project-link" target="_blank" rel="noopener" aria-label="Sourcebook — NotebookLM Clone: live demo">
                 Live demo
@@ -472,7 +505,7 @@
           <a class="project-shot" href="https://huggingface.co/spaces/soumyanilain/MotionLCM" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">huggingface.co/spaces/soumyanilain/MotionLCM</span></div>
-              <img src="assets/projects/motionlcm.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/motionlcm.webp" srcset="assets/projects/motionlcm-640.webp 640w, assets/projects/motionlcm.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -510,7 +543,7 @@
           <a class="project-shot" href="https://matchtara.netlify.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">matchtara.netlify.app</span></div>
-              <img src="assets/projects/matchtara.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/matchtara.webp" srcset="assets/projects/matchtara-640.webp 640w, assets/projects/matchtara.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -532,6 +565,7 @@
               <span class="project-tag">PostgreSQL</span>
               <span class="project-tag">Prisma</span>
             </div>
+            <p class="project-wake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-clock"/></svg>Its server sleeps when idle, so positions can take about 30 seconds to appear.</p>
             <div class="project-links">
               <a href="https://matchtara.netlify.app/" class="project-link" target="_blank" rel="noopener" aria-label="MatchTARA: live demo">
                 Live demo
@@ -549,7 +583,7 @@
           <a class="project-shot" href="https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">observablehq.cloud · netflix-viewing-behavior</span></div>
-              <img src="assets/projects/netflix.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/netflix.webp" srcset="assets/projects/netflix-640.webp 640w, assets/projects/netflix.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -586,7 +620,7 @@
           <a class="project-shot" href="https://public.tableau.com/app/profile/soumyanil.ain/vizzes" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">public.tableau.com/app/profile/soumyanil.ain</span></div>
-              <img src="assets/projects/tableau.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <img src="assets/projects/tableau.webp" srcset="assets/projects/tableau-640.webp 640w, assets/projects/tableau.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
             </div>
           </a>
           <div class="project-body">
@@ -625,7 +659,7 @@
         <h2 class="section-title">A working toolkit for building, shipping, and operating software.</h2>
         <div class="tech-grid">
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Languages</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Languages</h3>
             <ul>
               <li>Java</li>
               <li>JavaScript</li>
@@ -635,7 +669,7 @@
             </ul>
           </div>
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>Frameworks</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>Frameworks</h3>
             <ul>
               <li>Spring Boot</li>
               <li>React</li>
@@ -648,7 +682,7 @@
             </ul>
           </div>
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Generative AI &amp; RAG</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Generative AI &amp; RAG</h3>
             <ul>
               <li>RAG</li>
               <li>GraphRAG</li>
@@ -664,7 +698,7 @@
             </ul>
           </div>
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Machine Learning</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Machine Learning</h3>
             <ul>
               <li>PyTorch</li>
               <li>scikit-learn</li>
@@ -674,7 +708,7 @@
             </ul>
           </div>
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>Cloud &amp; DevOps</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>Cloud &amp; DevOps</h3>
             <ul>
               <li>AWS</li>
               <li>Azure</li>
@@ -685,7 +719,7 @@
             </ul>
           </div>
           <div class="tech-col reveal">
-            <h4><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Data &amp; Visualization</h4>
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Data &amp; Visualization</h3>
             <ul>
               <li>PostgreSQL</li>
               <li>MongoDB</li>
@@ -745,7 +779,7 @@
           </p>
         </div>
         <div class="footer-col">
-          <h5>Navigate</h5>
+          <h2>Navigate</h2>
           <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#focus">Areas of focus</a></li>
@@ -755,7 +789,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Portfolio</h5>
+          <h2>Portfolio</h2>
           <ul>
             <li><a href="https://github.com/soumyanilain" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://huggingface.co/soumyanilain" target="_blank" rel="noopener">Hugging Face</a></li>
@@ -764,7 +798,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Contact</h5>
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:soumyanilain@gmail.com">soumyanilain@gmail.com</a></li>
             <li><a href="tel:+19804062716">+1 (980) 406-2716</a></li>
@@ -794,7 +828,7 @@
   </footer>
 
   <!-- AI Chat Widget -->
-  <button class="chat-fab" id="chatFab" aria-label="Open chat with AI assistant">
+  <button class="chat-fab" id="chatFab" aria-label="Ask AI: open the chat assistant">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
@@ -804,7 +838,7 @@
 
   <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" aria-hidden="true">
     <div class="chat-header">
-      <div class="chat-avatar"><img src="assets/profile.jpg" alt="" /></div>
+      <div class="chat-avatar"><img src="assets/icons/apple-touch-icon.png" alt="" width="180" height="180" loading="lazy" /></div>
       <div class="chat-header-info">
         <div class="chat-header-title" id="chatTitle">Ask about Soumyanil</div>
         <div class="chat-header-sub">

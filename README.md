@@ -22,30 +22,41 @@ My personal portfolio. The layout is modeled on corporate executive bio pages: a
 
 ## Features
 
-- **Five color themes:** Forest green (default), Orange, Blue, Burgundy and Charcoal. The choice is saved in the browser.
-- **"Ask AI" chat widget:** answers common recruiter questions about my experience, projects, stack and job search
+- **Five color themes and dark mode:** Forest green (default), Orange, Blue, Burgundy and Charcoal, each in light and dark. The palette menu has an Auto / Light / Dark switch; Auto follows the visitor's device setting. Both choices are saved in the browser and applied before the page paints, so there's no flash.
+- **"Ask AI" chat:** a real AI (Groq, through a Netlify Function) that answers questions about my experience, projects, stack and job search from the facts in `js/chat/knowledge.js`. If the AI isn't reachable it falls back to built-in keyword answers, so it never breaks.
+- **Wake-up notes:** demos on free hosting that sleep when idle (Resume Matcher, Sourcebook, MatchTARA) say how long the first load can take
 - **Scroll extras:** a progress bar along the top, a back-to-top button, and a nav bar that hides while scrolling down
 - **Cards throughout:** every section uses the same card style as the projects. Cards fade in as you scroll to them (off for visitors who prefer reduced motion), and project cards can be filtered by area
 - **Responsive:** works from wide desktops down to phones
 - **"Page updated" date:** a small info button in the footer; click it to see when the site was last published. The date is stamped automatically on every deploy.
-- **Search and link previews:** meta and Open Graph tags, structured data for my profile, `robots.txt` and `sitemap.xml`
+- **Search and link previews:** meta and Open Graph tags with a 1200×630 share image, structured data for my profile, `robots.txt` and `sitemap.xml`
+- **Custom 404 page** in the site's style, for any address that doesn't exist
+- **Fast and accessible:** right-sized WebP images and a small favicon set. Lighthouse scores 97 / 100 / 100 / 100 on mobile and 100 across the board on desktop (performance, accessibility, best practices, SEO), and text passes contrast checks in every theme, light and dark
 
 ## Tech
 
-HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts · Netlify
+HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts · Netlify (hosting + one serverless function) · Groq
 
 ## Project structure
 
 ```
 ├── index.html                  The whole page: content, meta tags, structured data
+├── 404.html                    Page shown for addresses that don't exist (uses /-rooted paths)
+├── favicon.ico                 Browser tab icon for browsers that ask for /favicon.ico
 ├── robots.txt                  Crawler rules + sitemap location
 ├── sitemap.xml                 Single-page sitemap
-├── netlify.toml                Netlify settings: publish folder + the date-stamp build step
+├── netlify.toml                Netlify settings: publish folder, the date-stamp build step, functions folder
+├── netlify/
+│   └── functions/
+│       └── chat.mjs            "Ask AI" backend at /api/chat: sends the chat to Groq with my facts
 ├── scripts/
 │   └── stamp-updated-date.sh   Writes the deploy date into the page, structured data and sitemap
 ├── assets/
-│   ├── profile.jpg             Hero photo (also the chat avatar and favicon)
-│   └── projects/               960x600 screenshots of each live project, used on the project cards
+│   ├── profile.jpg             Hero photo, original (fallback for old browsers, structured data)
+│   ├── profile-*.webp          Hero photo in three sizes; the browser picks the right one
+│   ├── og-image.jpg            1200x630 share image for LinkedIn, Slack, X and iMessage previews
+│   ├── icons/                  Favicon (32px), 192px icon and the iPhone home-screen icon (also the chat avatar)
+│   └── projects/               Screenshots of each live project at 960x600, plus 640px versions for smaller screens
 ├── css/                        Loaded in this order from index.html
 │   ├── base.css                Color tokens, theme variants, reset, typography
 │   ├── layout.css              Nav, hero, footer
@@ -55,7 +66,7 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   └── responsive.css          Every screen-size rule plus reduced motion (loaded last so it wins)
 ├── js/
 │   ├── main.js                 Entry point, starts every feature below
-│   ├── themePicker.js          Theme dropdown + saved preference
+│   ├── themePicker.js          Color theme + Auto/Light/Dark switch, saved preferences
 │   ├── scrollFx.js             Progress bar + hide-on-scroll nav
 │   ├── backToTop.js            Back-to-top button
 │   ├── reveal.js               Card entrance animation (project cards and anything with class="reveal")
@@ -63,12 +74,10 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   ├── footerUpdated.js        Footer info button that reveals the "Page updated" date
 │   ├── chat.js                 Chat widget controller
 │   └── chat/
-│       ├── config.js           Chat mode (fallback / direct / proxy)
-│       ├── knowledge.js        Facts about me that the AI uses
+│       ├── config.js           Chat mode (proxy on the live site) and its settings
+│       ├── knowledge.js        Facts about me that the AI uses (also bundled into the Netlify Function)
 │       ├── api.js              Response logic, including the keyword fallback answers
 │       └── ui.js               Message rendering helpers
-└── api/
-    └── chat-proxy.example.js   Example serverless proxy for real AI answers
 ```
 
 ## Running locally
@@ -83,6 +92,8 @@ Then open <http://localhost:8000>. `npx serve` or the VS Code Live Server extens
 
 If JavaScript fails to load, all the content still shows; you just lose the animations, themes and chat.
 
+A plain local server has no Netlify Functions, so the chat uses its keyword answers there. To try the real AI locally, run `npx netlify dev` with `GROQ_API_KEY` set.
+
 ## Updating the site
 
 | To change... | Edit |
@@ -93,11 +104,14 @@ If JavaScript fails to load, all the content still shows; you just lose the anim
 | Layout on smaller screens | `css/responsive.css`, ordered from widest to narrowest screen |
 | Timeline look | `css/sections.css` (`.timeline-*`), plus the phone layout in `css/responsive.css` |
 | Theme colors or the default theme | `css/base.css` (`--accent`, `--accent-dark`, `--accent-tint`, `--highlight`, `--accent-light`, `--accent-deep`) and `DEFAULT_THEME` in `js/themePicker.js` |
+| Dark mode colors | `css/base.css`, the `:root[data-mode="dark"]` blocks (neutrals plus lighter accents for each theme) |
+| Wake-up note on a project card | `index.html`: the `<p class="project-wake">` line above the card's links |
+| Share image | `assets/og-image.jpg` (1200x630); if you rename it, update `og:image` and `twitter:image` in the `<head>` |
 | What the chat knows | `js/chat/knowledge.js` **and** the fallback answers in `js/chat/api.js` |
 | Chat quick-question buttons | `index.html`, search for `chat-suggestion` |
 | Search result / link preview text | The `<head>` of `index.html` |
 
-The chat runs in fallback mode right now, so visitors see the keyword-matched answers in `api.js`. When something about me changes, update both chat files.
+When something about me changes, update `knowledge.js` (what the AI knows) and, for anything important, the matching fallback answer in `api.js`.
 
 ## Deploying
 
@@ -109,13 +123,15 @@ git commit -m "Describe the change"
 git push
 ```
 
-## AI chat modes
+## AI chat setup
 
-Set `mode` in `js/chat/config.js`:
+The chat runs in **`proxy`** mode (`js/chat/config.js`): the browser posts the conversation to `/api/chat`, and `netlify/functions/chat.mjs` asks Groq using the facts in `knowledge.js`. The Groq key stays on Netlify and never reaches the browser.
 
-- **`fallback`** (current): keyword-matched answers written in `api.js`. No API key, no network calls, no cost.
-- **`direct`**: the browser calls the Anthropic API with a key in `config.js`. For local testing only. Never deploy this, because anyone can read the key from the page source.
-- **`proxy`**: the browser calls a serverless function that keeps the API key on the server. `api/chat-proxy.example.js` shows how. Copy it to `api/chat.js`, set `ANTHROPIC_API_KEY` in the host's environment variables, and set `mode: 'proxy'`.
+One-time setup in Netlify: **Site configuration → Environment variables → Add a variable**, key `GROQ_API_KEY`, value your key from <https://console.groq.com/keys>. Then trigger a redeploy (Deploys → Trigger deploy). Optional: `GROQ_MODELS`, a comma-separated list of models to try in order (default: `llama-3.3-70b-versatile`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`).
+
+Guardrails in the function: it only answers requests from pages on this site, sends at most the last 12 messages (1,000 characters each), caps replies at 450 tokens, sticks to questions about me, and tries the next model if one is rate-limited or retired. Until the key is set, or whenever Groq can't be reached, visitors get the keyword answers from `api.js` instead of an error.
+
+The other modes are still there: **`fallback`** (keyword answers only, no network) and **`direct`** (the browser calls Anthropic with a key in `config.js`; for local testing only, never deploy it).
 
 ## Contact
 

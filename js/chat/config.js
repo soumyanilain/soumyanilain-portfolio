@@ -1,34 +1,38 @@
 /**
  * chat/config.js — Configuration for the AI chat widget
  *
- * Exposes settings for picking between a hosted backend proxy (recommended
- * for production) or calling the Anthropic API directly from the browser
- * (only for local development — direct browser calls expose the API key).
+ * The live site uses 'proxy': the browser posts the conversation to
+ * /api/chat, a Netlify Function (netlify/functions/chat.mjs) that asks Groq
+ * with the facts in knowledge.js. If that call fails (no key set yet, Groq
+ * down, or opening the site locally without Netlify), the widget quietly
+ * falls back to the keyword answers in api.js.
  */
 
 export const CHAT_CONFIG = {
   // Strategy:
-  //   'proxy'    — POST messages to your own backend at PROXY_ENDPOINT
-  //                (recommended for production; keeps the API key off the client)
+  //   'proxy'    — POST messages to the Netlify Function at proxyEndpoint
+  //                (used on the live site; keeps the Groq key off the client)
   //   'direct'   — Call Anthropic API directly from the browser using
   //                CLAUDE_API_KEY (for local testing only — never commit a real
   //                key to a public repo)
   //   'fallback' — Skip the API entirely and use rule-based local responses
-  //                (default — works out of the box with no setup)
-  mode: 'fallback',
+  mode: 'proxy',
 
-  // Used when mode === 'proxy'. Should accept POST { messages: [...] } and
-  // return { reply: '...' }. See api/chat-proxy.example.js for a template.
+  // Used when mode === 'proxy'. Accepts POST { messages: [...] } and returns
+  // { reply: '...' }. See netlify/functions/chat.mjs.
   proxyEndpoint: '/api/chat',
+
+  // Give up on the proxy after this long and use the keyword answers instead
+  proxyTimeoutMs: 20000,
 
   // Used when mode === 'direct'. Get a key from https://console.anthropic.com.
   // WARNING: anyone viewing the page source can copy this key.
   claudeApiKey: '',
 
-  // Model to use for direct/proxy modes
+  // Model for 'direct' mode only (the proxy picks its Groq model itself)
   model: 'claude-haiku-4-5-20251001',
 
-  // Max tokens per reply
+  // Max tokens per reply in 'direct' mode
   maxTokens: 600,
 
   // Cap conversation history (keep last N messages) to control token usage

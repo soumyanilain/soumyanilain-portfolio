@@ -1,6 +1,12 @@
 # Netlify deploy settings (these override the ones in the Netlify dashboard).
 # The site is plain static files; the only build step stamps the
-# "Page updated" date. See scripts/stamp-updated-date.sh.
+# "Page updated" date (scripts/stamp-updated-date.sh). The "Ask AI" chat is
+# served by one function, netlify/functions/chat.mjs, at /api/chat; it needs
+# a GROQ_API_KEY environment variable set in the Netlify dashboard.
 [build]
   publish = "."
   command = "bash scripts/stamp-updated-date.sh"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
