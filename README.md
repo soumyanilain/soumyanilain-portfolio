@@ -55,7 +55,7 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   ├── profile.jpg             Hero photo, original (fallback for old browsers, structured data)
 │   ├── profile-*.webp          Hero photo in three sizes; the browser picks the right one
 │   ├── og-image.jpg            1200x630 share image for LinkedIn, Slack, X and iMessage previews
-│   ├── icons/                  Favicon (32px), 192px icon and the iPhone home-screen icon (also the chat avatar)
+│   ├── icons/                  Browser tab icon (full photo) and the iPhone home-screen icon (also the chat avatar)
 │   └── projects/               Screenshots of each live project at 960x600, plus 640px versions for smaller screens
 ├── css/                        Loaded in this order from index.html
 │   ├── base.css                Color tokens, theme variants, reset, typography
