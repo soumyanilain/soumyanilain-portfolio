@@ -16,7 +16,7 @@ ABOUT SOUMYANIL AIN
 
 EDUCATION
 - MS in Computer Science, University of North Carolina at Charlotte. Expected May 2027.
-- B.Tech in Electronics and Communication Engineering, SRM Institute of Science and Technology, July 2018 – May 2022.
+- B.Tech in Electronics and Communication Engineering, SRM Institute of Science and Technology, June 2018 – May 2022.
 
 CERTIFICATIONS
 - AWS Certified Cloud Practitioner
