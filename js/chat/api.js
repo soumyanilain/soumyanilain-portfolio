@@ -25,6 +25,9 @@ function localFallback(question) {
   if (/\b(ai|genai|llms?|langchain|graphrag|generative)\b|rag skills?|ai skills?|knowledge graph/.test(q)) {
     return "On the **generative AI** side he builds RAG apps end to end: hybrid BM25 + vector search over ChromaDB with embeddings, cross-encoder reranking, Groq and OpenAI LLMs, prompt engineering, and evaluation with Hit@k, MRR and LLM-judged correctness. He also works with LangChain and built the knowledge-graph part of a GraphRAG project sponsored by Honeywell. You can try his RAG app **Sourcebook** at https://notebooklm-clone-wbot2pofva-uc.a.run.app, and **Resume Matcher** uses an LLM to turn a resume PDF into a job profile.";
   }
+  if (/embedded|rtos|ember|cortex|firmware|simulator|\barm\b/.test(q)) {
+    return "He has two embedded projects. **Ember RTOS** is a preemptive real-time kernel for ARM Cortex-M3 in C and assembly, and its demo recreates the Mars Pathfinder priority inversion bug: https://soumyanilain.github.io/ember-rtos/. **Cortex-M3 Simulator** is a C++17 processor simulator that runs real ARM firmware in the browser with a debugger: https://soumyanilain.github.io/cortex-m3-sim/. Both are tested in emulation against QEMU.";
+  }
   if (/resume matcher|matcher|spark|linkedin|job match/.test(q)) {
     return "**Resume Matcher** is a team project from his ITCS 6190 cloud computing course. You upload a resume as a PDF and it ranks the best-fitting LinkedIn jobs out of 111,199 real postings with Apache Spark. Spark MLlib models predict the job category and experience level and fill in missing salaries, and Spark Structured Streaming replays new postings and raises an alert when one fits. It runs on Azure Container Apps: https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io (it sleeps when idle, so the first visit can take a minute or two).";
   }
@@ -50,12 +53,12 @@ function localFallback(question) {
     return "Reach Soumyanil at **soumyanilain@gmail.com** or +1 (980) 406-2716. He's also on LinkedIn (linkedin.com/in/soumyanilain) and GitHub (github.com/soumyanilain).";
   }
   if (/project|portfolio|build/.test(q)) {
-    return "His featured projects are:\n\n1. **Resume Matcher** — resume-to-job matching over 111k LinkedIn postings (PySpark, MLlib, Streaming, Azure)\n2. **Sourcebook** — NotebookLM-style RAG app with cited answers (Python, ChromaDB, Cloud Run)\n3. **MotionLCM** — real-time text-to-motion (PyTorch, Gradio, deployed on HF Spaces)\n4. **MatchTARA** — TA/RA hiring platform (React, Node, Postgres, Prisma)\n5. **Netflix Viewing Behavior** — Observable Framework EDA dashboard\n6. **Tableau Portfolio** — public dashboards for business analytics\n\nScroll up to the Selected Work section for details and links.";
+    return "His featured projects are:\n\n1. **Resume Matcher** — resume-to-job matching over 111k LinkedIn postings (PySpark, MLlib, Streaming, Azure)\n2. **Sourcebook** — NotebookLM-style RAG app with cited answers (Python, ChromaDB, Cloud Run)\n3. **MotionLCM** — real-time text-to-motion (PyTorch, Gradio, deployed on HF Spaces)\n4. **MatchTARA** — TA/RA hiring platform (React, Node, Postgres, Prisma)\n5. **Netflix Viewing Behavior** — Observable Framework EDA dashboard\n6. **Tableau Portfolio** — public dashboards for business analytics\n7. **Ember RTOS** — real-time kernel for ARM Cortex-M3 (C, ARM assembly)\n8. **Cortex-M3 Simulator** — ARM processor simulator in the browser (C++17, WebAssembly)\n\nScroll up to the Selected Work section for details and links.";
   }
   if (/^(hi|hello|hey)/.test(q)) {
     return "Hi there! Ask me anything about Soumyanil's experience, projects, tech stack, or what he's looking for next.";
   }
-  return "I have info on Soumyanil's experience at PwC, his projects (Resume Matcher, Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad and Spring 2027 Co-op search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
+  return "I have info on Soumyanil's experience at PwC, his projects (Resume Matcher, Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio, Ember RTOS, Cortex-M3 Simulator), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad and Spring 2027 Co-op search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
 }
 
 // ----- Direct call to Anthropic API (browser → API) -----------------------

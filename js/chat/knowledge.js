@@ -35,6 +35,8 @@ PROJECTS
 4. MatchTARA — Full-stack TA/RA hiring platform for university departments. Includes job board, position creation for faculty, student application submission, and authentication. React + Node.js/Express + PostgreSQL + Prisma in a monorepo. Repo: github.com/soumyanilain/MatchTARA
 5. Netflix Viewing Behavior Analysis — Observable Framework EDA dashboard over a ~50,000-record Netflix dataset, with interactive visualizations of genre trends, watch-time patterns, and country-level differences.
 6. Tableau Portfolio — Public Tableau workbook collection covering business analytics dashboards, KPI reporting, and exploratory studies.
+7. Ember RTOS — Preemptive real-time kernel for ARM Cortex-M3 in C and ARM assembly: priority scheduler, mutexes with priority inheritance, semaphores, message queues, interrupt-driven UART driver, and MPU stack guards that contain overflows to the faulting task. The live demo recreates the 1997 Mars Pathfinder priority inversion bug; worst-case response is 9.2 ms with priority inheritance and 49.5 ms without it (25 ms deadline). 19 on-target tests. Tested in emulation (QEMU and the simulator below), not on a physical board. Live: soumyanilain.github.io/ember-rtos · Repo: github.com/soumyanilain/ember-rtos
+8. Cortex-M3 Simulator — ARM Cortex-M3 processor simulator in C++17, compiled to WebAssembly so real firmware runs in a browser with a debugger. Models the ARMv7-M integer instruction set, nested interrupts, SysTick and the memory protection unit, and has a GDB server. Matched QEMU on 1,000,000 random instruction tests. Not cycle-accurate. Live: soumyanilain.github.io/cortex-m3-sim · Repo: github.com/soumyanilain/cortex-m3-sim
 
 TECH STACK
 - Languages: Java, JavaScript/TypeScript, Python, SQL
