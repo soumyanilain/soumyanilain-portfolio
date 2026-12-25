@@ -10,13 +10,15 @@ My personal portfolio. The layout is modeled on corporate executive bio pages: a
 - **About:** a short bio covering PwC, my MS at UNC Charlotte and what I'm looking for next, with quick-fact cards and the roles I'm open to
 - **At a glance:** areas of focus, education and certifications (AWS Cloud Practitioner, Azure Fundamentals)
 - **Experience:** a timeline, newest first, with current roles highlighted: Graduate Teaching Assistant at UNC Charlotte, MS in Computer Science, and three years at PwC Acceleration Centers
-- **Selected work:** equal-size cards, each with a screenshot of the live site, a headline number, and live demo and GitHub links. Filter buttons narrow the list to AI & ML, Full-stack, Data or Cloud & DevOps.
+- **Selected work:** equal-size cards, each with a screenshot of the live site, a headline number, and live demo and GitHub links. Filter buttons narrow the list to AI & ML, Full-stack, Data, Cloud & DevOps or Embedded.
   - [Resume Matcher](https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io): team project that ranks 111,199 LinkedIn postings against an uploaded resume with Apache Spark (PySpark, MLlib, Structured Streaming), deployed on Azure Container Apps ([code](https://github.com/soumyanilain/resume-job-matcher-spark))
   - [Sourcebook — NotebookLM Clone](https://notebooklm-clone-wbot2pofva-uc.a.run.app): RAG app with cited answers, reports, quizzes and flashcards (Python, ChromaDB, Gradio), deployed to Google Cloud Run with GitHub Actions ([code](https://github.com/soumyanilain/notebooklm-clone))
   - [MotionLCM](https://huggingface.co/spaces/soumyanilain/MotionLCM): real-time text-to-motion generation (ECCV 2024), on Hugging Face Spaces
   - [MatchTARA](https://matchtara.netlify.app/): full-stack TA/RA hiring platform (React, Node.js, PostgreSQL, Prisma)
   - [Netflix Viewing Behavior](https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis): interactive EDA dashboard (Observable, D3.js)
   - [Tableau Portfolio](https://public.tableau.com/app/profile/soumyanil.ain/vizzes): five public workbooks of business analytics dashboards
+  - [Ember RTOS](https://soumyanilain.github.io/ember-rtos/): preemptive real-time kernel for ARM Cortex-M3 (C, ARM assembly) ([code](https://github.com/soumyanilain/ember-rtos))
+  - [Cortex-M3 Simulator](https://soumyanilain.github.io/cortex-m3-sim/): ARM processor simulator with an in-browser debugger (C++17, WebAssembly) ([code](https://github.com/soumyanilain/cortex-m3-sim))
 - **Toolkit:** skills in six groups: languages, frameworks, generative AI & RAG, machine learning, cloud & DevOps, and data & visualization
 - **Contact:** a panel with an email button and my GitHub and LinkedIn. I'm seeking 2027 New Grad and Spring 2027 Co-op roles.
 
@@ -99,7 +101,7 @@ A plain local server has no Netlify Functions, so the chat uses its keyword answ
 | To change... | Edit |
 |---|---|
 | Hero, about, experience, projects, contact | `index.html` |
-| Add a project card | `index.html`: copy a card in `#projects`, set its `data-categories` (`ml`, `fullstack`, `data`, `cloud`) and add a 960x600 screenshot to `assets/projects/`. The filter counts and the "live projects" number in About update themselves. |
+| Add a project card | `index.html`: copy a card in `#projects`, set its `data-categories` (`ml`, `fullstack`, `data`, `cloud`, `embedded`) and add a 960x600 screenshot to `assets/projects/`. The filter counts and the "live projects" number in About update themselves. |
 | Icons used in several places | The icon sprite at the top of `<body>` in `index.html` (`#icon-github`, `#icon-linkedin`, `#icon-mail`, `#icon-arrow`) |
 | Layout on smaller screens | `css/responsive.css`, ordered from widest to narrowest screen |
 | Timeline look | `css/sections.css` (`.timeline-*`), plus the phone layout in `css/responsive.css` |

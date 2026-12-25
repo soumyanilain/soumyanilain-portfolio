@@ -266,7 +266,7 @@
           <aside class="bio-aside" aria-label="Quick facts">
             <div class="bio-stats">
               <div class="bio-stat reveal"><span class="bio-stat-value">3 yrs</span><span class="bio-stat-label">building production software at PwC</span></div>
-              <div class="bio-stat reveal"><span class="bio-stat-value" data-project-count>6</span><span class="bio-stat-label">live projects, all deployed</span></div>
+              <div class="bio-stat reveal"><span class="bio-stat-value" data-project-count>8</span><span class="bio-stat-label">live projects, all deployed</span></div>
               <div class="bio-stat reveal"><span class="bio-stat-value">May 2027</span><span class="bio-stat-label">MS Computer Science, UNC Charlotte</span></div>
               <div class="bio-stat reveal"><span class="bio-stat-value">2</span><span class="bio-stat-label">cloud certifications: AWS and Azure</span></div>
             </div>
@@ -402,7 +402,7 @@
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="section-eyebrow">Selected work</div>
-      <h2 class="section-title">Projects across machine learning, full-stack, and data visualization.</h2>
+      <h2 class="section-title">Projects across machine learning, full-stack, data, and embedded systems.</h2>
 
       <div class="project-toolbar">
         <div class="project-filters" role="group" aria-label="Filter projects by area" hidden>
@@ -411,11 +411,12 @@
           <button type="button" class="project-filter" data-filter="fullstack" aria-pressed="false">Full-stack <span class="project-filter-count"></span></button>
           <button type="button" class="project-filter" data-filter="data" aria-pressed="false">Data <span class="project-filter-count"></span></button>
           <button type="button" class="project-filter" data-filter="cloud" aria-pressed="false">Cloud &amp; DevOps <span class="project-filter-count"></span></button>
+          <button type="button" class="project-filter" data-filter="embedded" aria-pressed="false">Embedded <span class="project-filter-count"></span></button>
         </div>
-        <p class="project-count" aria-live="polite">6 projects · every one is live</p>
+        <p class="project-count" aria-live="polite">8 projects · every one is live</p>
       </div>
 
-      <!-- To add a project: copy a card, set data-categories (ml, fullstack, data, cloud),
+      <!-- To add a project: copy a card, set data-categories (ml, fullstack, data, cloud, embedded),
            and put a 960x600 screenshot in assets/projects/. The filter counts update themselves. -->
       <div class="projects-grid">
 
@@ -642,6 +643,83 @@
               <a href="https://public.tableau.com/app/profile/soumyanil.ain/vizzes" class="project-link" target="_blank" rel="noopener" aria-label="Tableau Portfolio: tableau public">
                 Tableau Public
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-categories="embedded">
+          <a class="project-shot" href="https://soumyanilain.github.io/ember-rtos/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="project-shot-frame">
+              <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">soumyanilain.github.io/ember-rtos</span></div>
+              <img src="assets/projects/ember-rtos.webp" srcset="assets/projects/ember-rtos-640.webp 640w, assets/projects/ember-rtos.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-num">07</span>
+              <span class="project-cats">Embedded</span>
+              <span class="project-live">Live</span>
+            </div>
+            <h3 class="project-title">Ember RTOS</h3>
+            <p class="project-type">Real-time kernel</p>
+            <p class="project-desc">Preemptive kernel for ARM Cortex-M3. The demo recreates the Mars Pathfinder bug and lets you switch the fix on and off.</p>
+            <div class="project-metric">
+              <span class="project-metric-value">49.5 → 9.2 ms</span>
+              <span class="project-metric-label">worst response with priority inheritance, in emulation</span>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">C</span>
+              <span class="project-tag">ARM Assembly</span>
+              <span class="project-tag">RTOS</span>
+              <span class="project-tag">QEMU</span>
+            </div>
+            <div class="project-links">
+              <a href="https://soumyanilain.github.io/ember-rtos/" class="project-link" target="_blank" rel="noopener" aria-label="Ember RTOS: live demo">
+                Live demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
+              <a href="https://github.com/soumyanilain/ember-rtos" class="project-link secondary" target="_blank" rel="noopener" aria-label="Ember RTOS GitHub repo">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-categories="embedded">
+          <a class="project-shot" href="https://soumyanilain.github.io/cortex-m3-sim/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="project-shot-frame">
+              <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">soumyanilain.github.io/cortex-m3-sim</span></div>
+              <img src="assets/projects/cortex-m3-sim.webp" srcset="assets/projects/cortex-m3-sim-640.webp 640w, assets/projects/cortex-m3-sim.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
+            </div>
+          </a>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-num">08</span>
+              <span class="project-cats">Embedded</span>
+              <span class="project-live">Live</span>
+            </div>
+            <h3 class="project-title">Cortex-M3 Simulator</h3>
+            <p class="project-type">Processor simulator</p>
+            <p class="project-desc">Runs real ARM firmware in the browser, with a debugger for registers, memory, interrupts and breakpoints.</p>
+            <div class="project-metric">
+              <span class="project-metric-value">1M</span>
+              <span class="project-metric-label">random instruction tests identical to QEMU</span>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">C++17</span>
+              <span class="project-tag">WebAssembly</span>
+              <span class="project-tag">GDB</span>
+            </div>
+            <div class="project-links">
+              <a href="https://soumyanilain.github.io/cortex-m3-sim/" class="project-link" target="_blank" rel="noopener" aria-label="Cortex-M3 Simulator: live demo">
+                Live demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
+              <a href="https://github.com/soumyanilain/cortex-m3-sim" class="project-link secondary" target="_blank" rel="noopener" aria-label="Cortex-M3 Simulator GitHub repo">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+                GitHub
               </a>
             </div>
           </div>
