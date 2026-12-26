@@ -116,7 +116,7 @@ A plain local server has no Netlify Functions, so the chat uses its keyword answ
 | Add a project card | `index.html`: copy a card in `#projects`, set its `data-categories` (`ml`, `fullstack`, `data`, `cloud`, `embedded`) and add a 960x600 screenshot to `assets/projects/`. The filter counts and the "live projects" number in About update themselves. |
 | Clip on a project card | An MP4 in `assets/clips/`, named in `data-clip` on the card's `.project-shot` link |
 | Role links | `ROLES` in `js/roleView.js` (uses the `data-project` and `data-toolkit` ids in `index.html`) |
-| Fit check | `FIT_RULES` in `netlify/functions/chat.mjs`, and the skill lists in `js/chat/fitLocal.js` |
+| Fit check | `FIT_RULES`, `SOURCES` and `PROJECT_URLS` in `netlify/functions/chat.mjs`, and the skill lists in `js/chat/fitLocal.js` |
 | Icons used in several places | The icon sprite at the top of `<body>` in `index.html` (`#icon-github`, `#icon-linkedin`, `#icon-mail`, `#icon-arrow`) |
 | Layout on smaller screens | `css/responsive.css`, ordered from widest to narrowest screen |
 | Timeline look | `css/sections.css` (`.timeline-*`), plus the phone layout in `css/responsive.css` |
@@ -144,9 +144,9 @@ git push
 
 The chat runs in **`proxy`** mode (`js/chat/config.js`): the browser posts the conversation to `/api/chat`, and `netlify/functions/chat.mjs` asks Groq using the facts in `knowledge.js`. The Groq key stays on Netlify and never reaches the browser.
 
-One-time setup in Netlify: **Site configuration → Environment variables → Add a variable**, key `GROQ_API_KEY`, value your key from <https://console.groq.com/keys>. Then trigger a redeploy (Deploys → Trigger deploy). Optional: `GROQ_MODELS`, a comma-separated list of models to try in order (default: `llama-3.3-70b-versatile`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`).
+One-time setup in Netlify: **Site configuration → Environment variables → Add a variable**, key `GROQ_API_KEY`, value your key from <https://console.groq.com/keys>. Then trigger a redeploy (Deploys → Trigger deploy). Optional: `GROQ_MODELS`, a comma-separated list of models to try in order (default: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`). Groq retires models now and then, so check its [deprecations page](https://console.groq.com/docs/deprecations) if answers get worse.
 
-Guardrails in the function: it only answers requests from pages on this site, sends at most the last 12 messages (1,000 characters each), caps replies at 450 tokens (6,000 characters and 900 tokens for a fit check), sticks to questions about me, and tries the next model if one is rate-limited or retired. Until the key is set, or whenever Groq can't be reached, visitors get the keyword answers from `api.js` instead of an error.
+Guardrails in the function: it only answers requests from pages on this site, sends at most the last 12 messages (1,000 characters each), caps replies at 900 tokens (6,000 characters and 2,000 tokens for a fit check), sticks to questions about me, and tries the next model if one is rate-limited or retired. Until the key is set, or whenever Groq can't be reached, visitors get the keyword answers from `api.js` instead of an error.
 
 The other modes are still there: **`fallback`** (keyword answers only, no network) and **`direct`** (the browser calls Anthropic with a key in `config.js`; for local testing only, never deploy it).
 
