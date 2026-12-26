@@ -71,7 +71,7 @@ The visitor's message is a job description. Compare it with the facts about Soum
 - Use only the facts above. Never invent, guess or upgrade experience. A requirement the facts don't cover is a gap.
 - verdict: "Strong fit" if he clearly meets most of the main requirements, "Partial fit" if he meets some, "Not a close fit" if he meets few. New-grad and early-career roles don't expect job experience in every skill, so relevant projects count towards the verdict there.
 - reason: one plain sentence, at most 25 words, that supports the verdict.
-- matches: 3 to 5, most important first. "source" is where the evidence comes from. PwC work was Java, Spring Boot, React, REST APIs, AWS, Azure and data pipelines, and nothing else. Everything about embedded, RTOS, kernels, C, C++ and assembly comes from Ember RTOS or the Cortex-M3 Simulator, never from PwC.
+- matches: 3 to 5, most important first. "source" is where the evidence comes from. PwC work was Java, Spring Boot, React, REST APIs, AWS, Azure and data pipelines, and nothing else. Everything about embedded, RTOS, kernels, C, C++ and assembly comes from Ember RTOS or the Cortex-M3 Simulator, never from PwC. Use "toolkit" only for a skill that no job or project in the facts mentions, one skill per match.
 - gaps: up to 5, most important first. "note" says what is missing, or the closest thing he has. His embedded projects ran in emulation, not on physical boards, so hardware bring-up is a gap.
 - requirement: a few words. evidence and note: one short line each, at most 15 words, without naming the source.
 - projects: the one or two that best show the fit.
@@ -122,7 +122,9 @@ export function formatFit(raw, ask = false) {
     .filter((m) => !PERSONAL.test(`${m.need} ${m.how}`))
     .filter((m) => m.source !== 'pwc' || !EMBEDDED.test(`${m.need} ${m.how}`)) // he did no embedded work at PwC
     .slice(0, 5)
-    .map((m) => `- ${m.need}: ${m.how} (${SOURCES[m.source]})`);
+    .map((m) => (m.source === 'toolkit'
+      ? `- ${m.need}: ${SOURCES.toolkit}` // the facts don't say how he used it, so neither do we
+      : `- ${m.need}: ${m.how} (${SOURCES[m.source]})`));
   const gaps = fit.gaps
     .map((g) => ({ need: clean(g.requirement), note: clean(g.note) }))
     .filter((g) => g.need && !PERSONAL.test(`${g.need} ${g.note}`))
