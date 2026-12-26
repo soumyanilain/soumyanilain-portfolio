@@ -111,6 +111,22 @@ const EMBEDDED = /rtos|embedded|firmware|kernel|cortex|\barm\b|assembly|interrup
 
 const CI_CD = /github actions|\bci ?\/ ?cd\b/i;
 
+// Skills in the toolkit that no job or project in knowledge.js uses. The AI may
+// not credit them to one. When a project does use one, take it off this list.
+const TOOLKIT_ONLY = /lang ?chain|\bkafka\b|kubernetes|\bk8s\b|mongo ?db|\bangular\b|fast ?api|web ?sockets?/i;
+
+/** Give toolkit-only skills their own line, and drop evidence that claims to use one. */
+function creditHonestly(match) {
+  if (!TOOLKIT_ONLY.test(`${match.need} ${match.how}`)) return [match];
+  const skills = match.need.split(/\s*(?:,|\/|&|\band\b)\s*/i).filter(Boolean);
+  const listed = skills.filter((skill) => TOOLKIT_ONLY.test(skill));
+  const rest = skills.filter((skill) => !TOOLKIT_ONLY.test(skill));
+  const out = listed.map((need) => ({ need, how: '', source: 'toolkit' }));
+  const how = TOOLKIT_ONLY.test(match.how) ? '' : match.how;
+  if (rest.length && (how || PROJECT_URLS[match.source])) out.unshift({ ...match, need: rest.join(', '), how });
+  return out;
+}
+
 /** Turn the AI's JSON into the chat message. Returns '' if it isn't usable. */
 export function formatFit(raw, ask = false) {
   let fit;
@@ -127,11 +143,12 @@ export function formatFit(raw, ask = false) {
     .map((m) => (PROJECT_URLS[m.source] && CI_CD.test(`${m.need} ${m.how}`)
       ? { ...m, source: 'sourcebook', how: 'Tests, builds and deploys through GitHub Actions' } : m))
     .filter((m) => m.source !== 'pwc' || !EMBEDDED.test(`${m.need} ${m.how}`)) // he did no embedded work at PwC
-    .slice(0, 5);
+    .flatMap(creditHonestly)
+    .slice(0, 6);
   const matches = found
     .map((m) => (m.source === 'toolkit'
       ? `- ${m.need}: ${SOURCES.toolkit}` // the facts don't say how he used it, so neither do we
-      : `- ${m.need}: ${m.how} (${SOURCES[m.source]})`));
+      : `- ${m.need}: ${m.how ? `${m.how} (${SOURCES[m.source]})` : SOURCES[m.source]}`));
   const gaps = fit.gaps
     .map((g) => ({ need: clean(g.requirement), note: clean(g.note) }))
     .filter((g) => g.need && !PERSONAL.test(`${g.need} ${g.note}`))
