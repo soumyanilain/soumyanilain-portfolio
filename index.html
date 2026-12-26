@@ -80,7 +80,10 @@
       "Retrieval-augmented generation",
       "LangChain",
       "Apache Spark",
-      "Data visualization"
+      "Data visualization",
+      "Embedded systems",
+      "C",
+      "C++"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/soumyanilain",
@@ -259,8 +262,13 @@
               publishes data work on Tableau Public alongside his GitHub portfolio.
             </p>
             <p>
-              He is currently seeking 2027 New Grad and Spring 2027 Co-op roles in software engineering, data,
-              cloud, and analytics, and is open to relocation across the United States.
+              He also works close to the hardware. <strong>Ember RTOS</strong> is a preemptive real-time kernel for ARM
+              Cortex-M3 written in C and assembly, and the <strong>Cortex-M3 Simulator</strong> is a C++17 processor
+              simulator that runs real ARM firmware in the browser.
+            </p>
+            <p>
+              He is currently seeking 2027 New Grad and Spring 2027 Co-op roles in software engineering, embedded
+              systems, data, cloud, and analytics, and is open to relocation across the United States.
             </p>
           </div>
           <aside class="bio-aside" aria-label="Quick facts">
@@ -298,6 +306,7 @@
             <li>Applied machine learning and computer vision</li>
             <li>Generative AI, RAG and LLM applications</li>
             <li>Data engineering and visualization</li>
+            <li>Embedded systems and real-time kernels (C, C++, ARM)</li>
           </ul>
         </div>
         <div class="glance-col reveal">
@@ -417,11 +426,13 @@
       </div>
 
       <!-- To add a project: copy a card, set data-categories (ml, fullstack, data, cloud, embedded),
-           and put a 960x600 screenshot in assets/projects/. The filter counts update themselves. -->
+           and put a 960x600 screenshot in assets/projects/.
+           Optional: a short clip in assets/clips/ named in data-clip, which plays on hover (js/previewClips.js),
+           and a data-project id so role links can reorder it (js/roleView.js). The filter counts update themselves. -->
       <div class="projects-grid">
 
-        <article class="project-card" data-categories="ml data cloud">
-          <a class="project-shot" href="https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="resume-matcher" data-categories="ml data cloud">
+          <a class="project-shot" data-clip="assets/clips/resume-matcher.mp4" href="https://resume-matcher.graydune-a427ccde.eastus.azurecontainerapps.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">resume-matcher · azurecontainerapps.io</span></div>
               <img src="assets/projects/resume-matcher.webp" srcset="assets/projects/resume-matcher-640.webp 640w, assets/projects/resume-matcher.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -460,8 +471,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="ml fullstack cloud">
-          <a class="project-shot" href="https://notebooklm-clone-wbot2pofva-uc.a.run.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="sourcebook" data-categories="ml fullstack cloud">
+          <a class="project-shot" data-clip="assets/clips/sourcebook.mp4" href="https://notebooklm-clone-wbot2pofva-uc.a.run.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">notebooklm-clone · run.app</span></div>
               <img src="assets/projects/sourcebook.webp" srcset="assets/projects/sourcebook-640.webp 640w, assets/projects/sourcebook.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -500,8 +511,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="ml">
-          <a class="project-shot" href="https://huggingface.co/spaces/soumyanilain/MotionLCM" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="motionlcm" data-categories="ml">
+          <a class="project-shot" data-clip="assets/clips/motionlcm.mp4" href="https://huggingface.co/spaces/soumyanilain/MotionLCM" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">huggingface.co/spaces/soumyanilain/MotionLCM</span></div>
               <img src="assets/projects/motionlcm.webp" srcset="assets/projects/motionlcm-640.webp 640w, assets/projects/motionlcm.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -538,8 +549,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="fullstack">
-          <a class="project-shot" href="https://matchtara.netlify.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="matchtara" data-categories="fullstack">
+          <a class="project-shot" data-clip="assets/clips/matchtara.mp4" href="https://matchtara.netlify.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">matchtara.netlify.app</span></div>
               <img src="assets/projects/matchtara.webp" srcset="assets/projects/matchtara-640.webp 640w, assets/projects/matchtara.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -578,8 +589,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="data">
-          <a class="project-shot" href="https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="netflix" data-categories="data">
+          <a class="project-shot" data-clip="assets/clips/netflix.mp4" href="https://observable-prep-work.observablehq.cloud/netflix-viewing-behavior-analysis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">observablehq.cloud · netflix-viewing-behavior</span></div>
               <img src="assets/projects/netflix.webp" srcset="assets/projects/netflix-640.webp 640w, assets/projects/netflix.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -615,8 +626,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="data">
-          <a class="project-shot" href="https://public.tableau.com/app/profile/soumyanil.ain/vizzes" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="tableau" data-categories="data">
+          <a class="project-shot" data-clip="assets/clips/tableau.mp4" href="https://public.tableau.com/app/profile/soumyanil.ain/vizzes" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">public.tableau.com/app/profile/soumyanil.ain</span></div>
               <img src="assets/projects/tableau.webp" srcset="assets/projects/tableau-640.webp 640w, assets/projects/tableau.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -648,8 +659,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="embedded">
-          <a class="project-shot" href="https://soumyanilain.github.io/ember-rtos/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="ember-rtos" data-categories="embedded">
+          <a class="project-shot" data-clip="assets/clips/ember-rtos.mp4" href="https://soumyanilain.github.io/ember-rtos/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">soumyanilain.github.io/ember-rtos</span></div>
               <img src="assets/projects/ember-rtos.webp" srcset="assets/projects/ember-rtos-640.webp 640w, assets/projects/ember-rtos.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -687,8 +698,8 @@
           </div>
         </article>
 
-        <article class="project-card" data-categories="embedded">
-          <a class="project-shot" href="https://soumyanilain.github.io/cortex-m3-sim/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <article class="project-card" data-project="cortex-m3-sim" data-categories="embedded">
+          <a class="project-shot" data-clip="assets/clips/cortex-m3-sim.mp4" href="https://soumyanilain.github.io/cortex-m3-sim/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <div class="project-shot-frame">
               <div class="project-shot-bar"><i></i><i></i><i></i><span class="project-shot-url">soumyanilain.github.io/cortex-m3-sim</span></div>
               <img src="assets/projects/cortex-m3-sim.webp" srcset="assets/projects/cortex-m3-sim-640.webp 640w, assets/projects/cortex-m3-sim.webp 960w" sizes="(max-width: 640px) calc(100vw - 54px), (max-width: 960px) calc(50vw - 46px), 368px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -734,17 +745,19 @@
         <div class="section-eyebrow">Toolkit</div>
         <h2 class="section-title">A working toolkit for building, shipping, and operating software.</h2>
         <div class="tech-grid">
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="languages">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Languages</h3>
             <ul>
               <li>Java</li>
               <li>JavaScript</li>
               <li>TypeScript</li>
               <li>Python</li>
+              <li>C</li>
+              <li>C++</li>
               <li>SQL</li>
             </ul>
           </div>
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="frameworks">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>Frameworks</h3>
             <ul>
               <li>Spring Boot</li>
@@ -757,7 +770,7 @@
               <li>Gradio</li>
             </ul>
           </div>
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="genai">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Generative AI &amp; RAG</h3>
             <ul>
               <li>RAG</li>
@@ -773,7 +786,7 @@
               <li>RAG evaluation</li>
             </ul>
           </div>
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="ml">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Machine Learning</h3>
             <ul>
               <li>PyTorch</li>
@@ -783,7 +796,7 @@
               <li>NLP</li>
             </ul>
           </div>
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="cloud">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>Cloud &amp; DevOps</h3>
             <ul>
               <li>AWS</li>
@@ -794,7 +807,7 @@
               <li>GitHub Actions</li>
             </ul>
           </div>
-          <div class="tech-col reveal">
+          <div class="tech-col reveal" data-toolkit="data">
             <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Data &amp; Visualization</h3>
             <ul>
               <li>PostgreSQL</li>
@@ -806,6 +819,20 @@
               <li>Tableau</li>
               <li>Observable</li>
               <li>Plotly</li>
+            </ul>
+          </div>
+          <div class="tech-col tech-col-wide reveal" data-toolkit="embedded">
+            <h3><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-7 4 14 3-9 2 2h5"/></svg></span>Embedded Systems</h3>
+            <ul>
+              <li>ARM Cortex-M3</li>
+              <li>ARM Assembly</li>
+              <li>RTOS design</li>
+              <li>Interrupts &amp; scheduling</li>
+              <li>Memory protection (MPU)</li>
+              <li>UART drivers</li>
+              <li>GDB</li>
+              <li>QEMU</li>
+              <li>WebAssembly</li>
             </ul>
           </div>
         </div>
@@ -820,7 +847,7 @@
           <h2>Seeking 2027 New Grad and Spring 2027 Co-op roles.</h2>
           <p>
             Looking for full-time new grad roles starting after my May 2027 graduation, and Spring 2027
-            co-op opportunities, in software engineering, data, cloud, and analytics. I'm based in
+            co-op opportunities, in software engineering, embedded systems, data, cloud, and analytics. I'm based in
             Charlotte, NC and open to relocating anywhere in the United States.
           </p>
         </div>
@@ -830,6 +857,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </a>
           <a href="mailto:soumyanilain@gmail.com" class="contact-email">soumyanilain@gmail.com</a>
+          <button type="button" class="fit-btn" data-open-fit hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Check my fit for your role</button>
           <div class="cta-actions">
             <a href="https://github.com/soumyanilain" class="cta-icon" aria-label="GitHub" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><use href="#icon-github"/></svg>
@@ -935,6 +963,7 @@
         Hi! I'm an AI assistant trained on Soumyanil's portfolio. Ask me about his experience, projects, skills, or background — or pick a quick question below.
       </div>
       <div class="chat-suggestions" id="chatSuggestions">
+        <button class="chat-suggestion chat-suggestion-fit" data-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Is he a fit for my role?</button>
         <button class="chat-suggestion" data-q="What's Soumyanil's experience at PwC?">Experience at PwC</button>
         <button class="chat-suggestion" data-q="Tell me about the MotionLCM project">MotionLCM project</button>
         <button class="chat-suggestion" data-q="What's his tech stack?">Tech stack</button>
@@ -943,7 +972,7 @@
     </div>
 
     <form class="chat-input-row" id="chatForm">
-      <textarea class="chat-input" id="chatInput" placeholder="Ask anything about Soumyanil..." rows="1" maxlength="1000" aria-label="Type your message"></textarea>
+      <textarea class="chat-input" id="chatInput" placeholder="Ask anything about Soumyanil..." rows="1" maxlength="8000" aria-label="Type your message"></textarea>
       <button type="submit" class="chat-send" id="chatSend" aria-label="Send message" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"/>

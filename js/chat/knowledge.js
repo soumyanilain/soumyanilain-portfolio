@@ -39,14 +39,15 @@ PROJECTS
 8. Cortex-M3 Simulator — ARM Cortex-M3 processor simulator in C++17, compiled to WebAssembly so real firmware runs in a browser with a debugger. Models the ARMv7-M integer instruction set, nested interrupts, SysTick and the memory protection unit, and has a GDB server. Matched QEMU on 1,000,000 random instruction tests. Not cycle-accurate. Live: soumyanilain.github.io/cortex-m3-sim · Repo: github.com/soumyanilain/cortex-m3-sim
 
 TECH STACK
-- Languages: Java, JavaScript/TypeScript, Python, SQL
+- Languages: Java, JavaScript/TypeScript, Python, C, C++, SQL, ARM assembly
 - Frameworks: Spring Boot, React, Angular, Node.js/Express, FastAPI, Streamlit, Gradio
 - Generative AI & RAG: RAG pipelines, GraphRAG (knowledge graphs, a Honeywell-sponsored course project), LangChain, ChromaDB, embeddings (fastembed), hybrid BM25 + vector search, cross-encoder reranking, Groq LLMs (Llama, GPT-OSS), OpenAI API, prompt engineering, RAG evaluation (Hit@k, MRR, LLM-as-judge correctness and groundedness)
 - Machine Learning: PyTorch, scikit-learn, Spark MLlib, Hugging Face, NLP (TF-IDF text classification)
 - Cloud & DevOps: AWS, Azure, Google Cloud (Cloud Run, Secret Manager, Artifact Registry), Docker, Kubernetes, GitHub Actions CI/CD
 - Data & Visualization: PostgreSQL, MongoDB, Apache Spark (PySpark, Spark SQL, Structured Streaming), Kafka, WebSockets, D3.js, Tableau, Observable, Plotly
+- Embedded Systems: ARM Cortex-M3, C, C++17, ARM assembly, RTOS design, interrupts and scheduling, memory protection (MPU), UART drivers, GDB, QEMU, WebAssembly (from the Ember RTOS and Cortex-M3 Simulator projects, tested in emulation)
 
 CURRENT STATUS
-- Seeking 2027 New Grad full-time roles (starting after his May 2027 graduation) and Spring 2027 Co-op roles in software engineering, data, cloud, and analytics.
+- Seeking 2027 New Grad full-time roles (starting after his May 2027 graduation) and Spring 2027 Co-op roles in software engineering, embedded systems, data, cloud, and analytics.
 - Open to relocating anywhere in the United States.
 `.trim();

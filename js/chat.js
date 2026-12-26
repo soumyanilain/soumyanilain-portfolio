@@ -22,6 +22,14 @@ export function initChat() {
 
   if (!fab || !panel || !form || !input) return;
 
+  const DEFAULT_PLACEHOLDER = input.placeholder;
+  const FIT_PLACEHOLDER = 'Paste the job description here...';
+  // Anything this long is treated as a pasted job description
+  const LONG_TEXT = 1000;
+  // True after "Is he a fit for my role?", until the job description is sent
+  let fitMode = false;
+  let busy = false;
+
   // Conversation memory (in-memory only — clears on page reload)
   const conversation = [];
 
@@ -37,6 +45,24 @@ export function initChat() {
     panel.setAttribute('aria-hidden', 'true');
     fab.classList.remove('hidden');
   }
+  // ----- Fit check: compare him with a pasted job description --------------
+  function startFit() {
+    if (!fitMode) {
+      fitMode = true;
+      input.placeholder = FIT_PLACEHOLDER;
+      appendMessage(
+        messages,
+        "Paste the job description below. I'll compare it with Soumyanil's experience and projects, including what's missing.",
+        'bot'
+      );
+    }
+    input.focus();
+  }
+  document.querySelectorAll('[data-open-fit]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => { openChat(); startFit(); });
+  });
+
   fab.addEventListener('click', openChat);
   closeBtn?.addEventListener('click', closeChat);
 
@@ -60,21 +86,36 @@ export function initChat() {
   suggestions?.addEventListener('click', (e) => {
     const btn = e.target.closest('.chat-suggestion');
     if (!btn) return;
+    if ('fit' in btn.dataset) {
+      startFit();
+      return;
+    }
+    leaveFit();
     input.value = btn.dataset.q;
     input.dispatchEvent(new Event('input'));
     form.requestSubmit();
   });
 
+  function leaveFit() {
+    fitMode = false;
+    input.placeholder = DEFAULT_PLACEHOLDER;
+  }
+
   // ----- Submit handler --------------------------------------------------
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || busy) return;
+    const isFit = fitMode || text.length > LONG_TEXT;
+    leaveFit();
+    busy = true;
 
     // Hide suggestion chips after first user message
     if (suggestions) suggestions.style.display = 'none';
 
-    appendMessage(messages, text, 'user');
+    // A whole job description would fill the panel, so show only its start
+    const shown = isFit && text.length > 180 ? `${text.slice(0, 180).trimEnd()}…` : text;
+    appendMessage(messages, shown, 'user');
     conversation.push({ role: 'user', content: text });
 
     input.value = '';
@@ -84,9 +125,11 @@ export function initChat() {
     showTyping(messages);
 
     try {
-      const reply = await getResponse({ messages: conversation });
+      const reply = await getResponse({ messages: conversation, mode: isFit ? 'fit' : undefined });
       hideTyping();
-      appendMessage(messages, reply, 'bot');
+      const bubble = appendMessage(messages, reply, 'bot');
+      // Long answers start at their top rather than scrolled to the end
+      if (isFit) messages.scrollTop = bubble.offsetTop - messages.offsetTop - 12;
       conversation.push({ role: 'assistant', content: reply });
 
       // Cap history length
@@ -101,6 +144,8 @@ export function initChat() {
         "Sorry — I had trouble reaching the AI service. You can email Soumyanil directly at soumyanilain@gmail.com.",
         'error'
       );
+    } finally {
+      busy = false;
     }
   });
 }

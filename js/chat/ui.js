@@ -9,6 +9,7 @@
  *   • escapes <, >, & to prevent XSS
  *   • converts **bold** to <strong>
  *   • turns http(s) URLs into anchor tags
+ *   • turns lines starting with "- " or "* " into bullets
  *   • splits on blank lines into <p>, single \n into <br>
  */
 export function formatMessage(text) {
@@ -16,6 +17,7 @@ export function formatMessage(text) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
+    .replace(/^[ \t]*[-*][ \t]+/gm, '• ')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
     .split(/\n\n+/)

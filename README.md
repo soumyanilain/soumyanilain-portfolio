@@ -19,13 +19,21 @@ My personal portfolio. The layout is modeled on corporate executive bio pages: a
   - [Tableau Portfolio](https://public.tableau.com/app/profile/soumyanil.ain/vizzes): five public workbooks of business analytics dashboards
   - [Ember RTOS](https://soumyanilain.github.io/ember-rtos/): preemptive real-time kernel for ARM Cortex-M3 (C, ARM assembly) ([code](https://github.com/soumyanilain/ember-rtos))
   - [Cortex-M3 Simulator](https://soumyanilain.github.io/cortex-m3-sim/): ARM processor simulator with an in-browser debugger (C++17, WebAssembly) ([code](https://github.com/soumyanilain/cortex-m3-sim))
-- **Toolkit:** skills in six groups: languages, frameworks, generative AI & RAG, machine learning, cloud & DevOps, and data & visualization
+- **Toolkit:** skills in seven groups: languages, frameworks, generative AI & RAG, machine learning, cloud & DevOps, data & visualization, and embedded systems
 - **Contact:** a panel with an email button and my GitHub and LinkedIn. I'm seeking 2027 New Grad and Spring 2027 Co-op roles.
 
 ## Features
 
 - **Five color themes and dark mode:** Forest green (default), Orange, Blue, Burgundy and Charcoal, each in light and dark. The palette menu has an Auto / Light / Dark switch; Auto follows the visitor's device setting. Both choices are saved in the browser and applied before the page paints, so there's no flash.
 - **"Ask AI" chat:** a real AI (Groq, through a Netlify Function) that answers questions about my experience, projects, stack and job search from the facts in `js/chat/knowledge.js`. If the AI isn't reachable it falls back to built-in keyword answers, so it never breaks.
+- **Fit check:** "Is he a fit for my role?" in the chat, or "Check my fit for your role" in the contact panel. Paste a job description and the AI lists matches, gaps and the projects worth opening. If the AI isn't reachable, a keyword comparison runs in the browser instead.
+- **Role links:** the same site with the most relevant projects, skills and intro first. Nothing is hidden.
+  - [`?role=embedded`](https://soumyanilain-portfolio.netlify.app/?role=embedded) for embedded and firmware
+  - [`?role=ai`](https://soumyanilain-portfolio.netlify.app/?role=ai) for AI, ML and RAG
+  - [`?role=data`](https://soumyanilain-portfolio.netlify.app/?role=data) for data engineering and analytics
+  - [`?role=cloud`](https://soumyanilain-portfolio.netlify.app/?role=cloud) for cloud, DevOps and SRE
+  - [`?role=fullstack`](https://soumyanilain-portfolio.netlify.app/?role=fullstack) for software engineering and full-stack
+- **Preview clips:** hovering a project card plays a short silent clip of the live app. Clips download only on hover, and are off on touch screens and for visitors who prefer reduced motion.
 - **Wake-up notes:** demos on free hosting that sleep when idle (Resume Matcher, Sourcebook, MatchTARA) say how long the first load can take
 - **Scroll extras:** a progress bar along the top, a back-to-top button, and a nav bar that hides while scrolling down
 - **Cards throughout:** every section uses the same card style as the projects. Cards fade in as you scroll to them (off for visitors who prefer reduced motion), and project cards can be filtered by area
@@ -58,6 +66,7 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   ├── profile-*.webp          Hero photo in three sizes; the browser picks the right one
 │   ├── og-image.jpg            1200x630 share image for LinkedIn, Slack, X and iMessage previews
 │   ├── icons/                  Browser tab icon (full photo) and the iPhone home-screen icon (also the chat avatar)
+│   ├── clips/                  Short silent clips of each live project (800x360 MP4), played on hover
 │   └── projects/               Screenshots of each live project at 960x600, plus 640px versions for smaller screens
 ├── css/                        Loaded in this order from index.html
 │   ├── base.css                Color tokens, theme variants, reset, typography
@@ -72,6 +81,8 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │   ├── scrollFx.js             Progress bar + hide-on-scroll nav
 │   ├── backToTop.js            Back-to-top button
 │   ├── reveal.js               Card entrance animation (project cards and anything with class="reveal")
+│   ├── roleView.js             ?role= links: project order, toolkit order and intro for each role
+│   ├── previewClips.js         Plays a project's clip while its card is hovered
 │   ├── projectFilter.js        Project filter buttons, their counts and the About project count
 │   ├── footerUpdated.js        Footer info button that reveals the "Page updated" date
 │   ├── chat.js                 Chat widget controller
@@ -79,6 +90,7 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 │       ├── config.js           Chat mode (proxy on the live site) and its settings
 │       ├── knowledge.js        Facts about me that the AI uses (also bundled into the Netlify Function)
 │       ├── api.js              Response logic, including the keyword fallback answers
+│       ├── fitLocal.js         Fit check by keyword, for when the AI isn't reachable
 │       └── ui.js               Message rendering helpers
 ```
 
@@ -102,6 +114,9 @@ A plain local server has no Netlify Functions, so the chat uses its keyword answ
 |---|---|
 | Hero, about, experience, projects, contact | `index.html` |
 | Add a project card | `index.html`: copy a card in `#projects`, set its `data-categories` (`ml`, `fullstack`, `data`, `cloud`, `embedded`) and add a 960x600 screenshot to `assets/projects/`. The filter counts and the "live projects" number in About update themselves. |
+| Clip on a project card | An MP4 in `assets/clips/`, named in `data-clip` on the card's `.project-shot` link |
+| Role links | `ROLES` in `js/roleView.js` (uses the `data-project` and `data-toolkit` ids in `index.html`) |
+| Fit check | `FIT_RULES` in `netlify/functions/chat.mjs`, and the skill lists in `js/chat/fitLocal.js` |
 | Icons used in several places | The icon sprite at the top of `<body>` in `index.html` (`#icon-github`, `#icon-linkedin`, `#icon-mail`, `#icon-arrow`) |
 | Layout on smaller screens | `css/responsive.css`, ordered from widest to narrowest screen |
 | Timeline look | `css/sections.css` (`.timeline-*`), plus the phone layout in `css/responsive.css` |
@@ -131,7 +146,7 @@ The chat runs in **`proxy`** mode (`js/chat/config.js`): the browser posts the c
 
 One-time setup in Netlify: **Site configuration → Environment variables → Add a variable**, key `GROQ_API_KEY`, value your key from <https://console.groq.com/keys>. Then trigger a redeploy (Deploys → Trigger deploy). Optional: `GROQ_MODELS`, a comma-separated list of models to try in order (default: `llama-3.3-70b-versatile`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`).
 
-Guardrails in the function: it only answers requests from pages on this site, sends at most the last 12 messages (1,000 characters each), caps replies at 450 tokens, sticks to questions about me, and tries the next model if one is rate-limited or retired. Until the key is set, or whenever Groq can't be reached, visitors get the keyword answers from `api.js` instead of an error.
+Guardrails in the function: it only answers requests from pages on this site, sends at most the last 12 messages (1,000 characters each), caps replies at 450 tokens (6,000 characters and 900 tokens for a fit check), sticks to questions about me, and tries the next model if one is rate-limited or retired. Until the key is set, or whenever Groq can't be reached, visitors get the keyword answers from `api.js` instead of an error.
 
 The other modes are still there: **`fallback`** (keyword answers only, no network) and **`direct`** (the browser calls Anthropic with a key in `config.js`; for local testing only, never deploy it).
 

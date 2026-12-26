@@ -1,7 +1,7 @@
 /**
  * chat/api.js — Response strategies for the chat widget
  *
- * Exports a single async getResponse({ messages }) function that dispatches
+ * Exports a single async getResponse({ messages, mode }) function that dispatches
  * to one of three backends based on CHAT_CONFIG.mode:
  *
  *   • 'proxy'    — POST to the Netlify Function (used on the live site); falls
@@ -12,12 +12,13 @@
 
 import { CHAT_CONFIG } from './config.js';
 import { KNOWLEDGE } from './knowledge.js';
+import { localFit } from './fitLocal.js';
 
 // ----- Local rule-based fallback ------------------------------------------
 function localFallback(question) {
   const q = question.toLowerCase();
   if (/intern|co-?op|new grad|2027|looking for|opportunit|seeking|open to|available/.test(q)) {
-    return "He's seeking **2027 New Grad** full-time roles (starting after his May 2027 graduation) and **Spring 2027 Co-op** roles in software engineering, data, cloud, and analytics. He's based in Charlotte, NC and open to relocating anywhere in the US. Reach out at soumyanilain@gmail.com to discuss opportunities.";
+    return "He's seeking **2027 New Grad** full-time roles (starting after his May 2027 graduation) and **Spring 2027 Co-op** roles in software engineering, embedded systems, data, cloud, and analytics. He's based in Charlotte, NC and open to relocating anywhere in the US. Reach out at soumyanilain@gmail.com to discuss opportunities.";
   }
   if (/pwc|experience|work|job/.test(q)) {
     return "Soumyanil worked at **PwC Acceleration Centers** for three years (Aug 2022 – Aug 2025) as a Software Development Engineer. He built enterprise full-stack features in Java, Spring Boot, and React, integrated with AWS and Azure, and contributed to data pipelines processing millions of records. He started as an intern in summer 2022 and converted to a return offer. Since September 2026 he's also been a Graduate Teaching Assistant at UNC Charlotte for ITIS 3300: Software Requirements, Analysis & Testing.";
@@ -44,7 +45,7 @@ function localFallback(question) {
     return "Since September 2026 he's been a **Graduate Teaching Assistant** in UNC Charlotte's Department of Computer Science, supporting ITIS 3300: Software Requirements, Analysis & Testing under Dr. Frazier Smith.";
   }
   if (/tech|stack|skill|language|framework/.test(q)) {
-    return "His core stack:\n\n**Languages:** Java, JavaScript/TypeScript, Python, SQL\n**Frameworks:** Spring Boot, React, Angular, Node.js/Express, FastAPI, Streamlit, Gradio\n**Generative AI & RAG:** RAG, GraphRAG, LangChain, ChromaDB, embeddings, hybrid search and reranking, Groq, OpenAI API, prompt engineering, RAG evaluation\n**Machine Learning:** PyTorch, scikit-learn, Spark MLlib, Hugging Face, NLP\n**Cloud & DevOps:** AWS, Azure, Google Cloud, Docker, Kubernetes, GitHub Actions\n**Data & Visualization:** PostgreSQL, MongoDB, Apache Spark, Kafka, D3.js, Tableau";
+    return "His core stack:\n\n**Languages:** Java, JavaScript/TypeScript, Python, C, C++, SQL\n**Frameworks:** Spring Boot, React, Angular, Node.js/Express, FastAPI, Streamlit, Gradio\n**Generative AI & RAG:** RAG, GraphRAG, LangChain, ChromaDB, embeddings, hybrid search and reranking, Groq, OpenAI API, prompt engineering, RAG evaluation\n**Machine Learning:** PyTorch, scikit-learn, Spark MLlib, Hugging Face, NLP\n**Cloud & DevOps:** AWS, Azure, Google Cloud, Docker, Kubernetes, GitHub Actions\n**Data & Visualization:** PostgreSQL, MongoDB, Apache Spark, Kafka, D3.js, Tableau\n**Embedded:** ARM Cortex-M3, ARM assembly, RTOS design, MPU, UART drivers, GDB, QEMU";
   }
   if (/education|study|university|college|gpa|degree|school/.test(q)) {
     return "He's pursuing an **MS in Computer Science at UNC Charlotte**, graduating May 2027. His undergrad was a B.Tech in Electronics and Communication Engineering from SRM Institute of Science and Technology (2018–2022). He also holds AWS Cloud Practitioner and Azure Fundamentals certifications.";
@@ -92,14 +93,14 @@ async function callDirect(messages) {
 }
 
 // ----- Backend proxy call (browser → Netlify Function → Groq) -------------
-async function callProxy(messages) {
+async function callProxy(messages, mode) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CHAT_CONFIG.proxyTimeoutMs || 20000);
   try {
     const res = await fetch(CHAT_CONFIG.proxyEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify(mode ? { messages, mode } : { messages }),
       signal: controller.signal
     });
     if (!res.ok) {
@@ -115,32 +116,34 @@ async function callProxy(messages) {
 }
 
 // ----- Public dispatcher --------------------------------------------------
-export async function getResponse({ messages }) {
+// mode 'fit' means the last user message is a job description to compare him with
+export async function getResponse({ messages, mode }) {
   const lastUser = [...messages].reverse().find(m => m.role === 'user');
   const userText = lastUser ? lastUser.content : '';
+  const answerLocally = mode === 'fit' ? localFit : localFallback;
 
   switch (CHAT_CONFIG.mode) {
     case 'direct':
       if (!CHAT_CONFIG.claudeApiKey) {
         console.warn('[chat] direct mode but no API key — using fallback');
         await new Promise(r => setTimeout(r, 600));
-        return localFallback(userText);
+        return answerLocally(userText);
       }
       return callDirect(messages);
 
     case 'proxy':
       try {
-        return await callProxy(messages);
+        return await callProxy(messages, mode);
       } catch (err) {
         // No key yet, Groq down, or the site opened without Netlify: keep answering
         console.warn('[chat] AI proxy unavailable, using keyword answers:', err.message);
-        return localFallback(userText);
+        return answerLocally(userText);
       }
 
     case 'fallback':
     default:
       // Add a small artificial delay so the typing indicator feels real
       await new Promise(r => setTimeout(r, 600 + Math.random() * 600));
-      return localFallback(userText);
+      return answerLocally(userText);
   }
 }

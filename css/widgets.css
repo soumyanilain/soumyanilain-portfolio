@@ -262,6 +262,17 @@
   color: var(--accent-dark);
 }
 
+/* Fit check: the main suggestion */
+.chat-suggestion-fit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.chat-suggestion-fit svg { width: 14px; height: 14px; }
+
 /* ----- Chat input row ---------------------------------------------------- */
 .chat-input-row {
   display: flex;
