@@ -20,7 +20,7 @@ My personal portfolio. The layout is modeled on corporate executive bio pages: a
   - [Ember RTOS](https://soumyanilain.github.io/ember-rtos/): preemptive real-time kernel for ARM Cortex-M3 (C, ARM assembly) ([code](https://github.com/soumyanilain/ember-rtos))
   - [Cortex-M3 Simulator](https://soumyanilain.github.io/cortex-m3-sim/): ARM processor simulator with an in-browser debugger (C++17, WebAssembly) ([code](https://github.com/soumyanilain/cortex-m3-sim))
 - **Toolkit:** skills in seven groups: languages, frameworks, generative AI & RAG, machine learning, cloud & DevOps, data & visualization, and embedded systems
-- **Contact:** a panel with an email button and my GitHub and LinkedIn. I'm seeking 2027 New Grad and Spring 2027 Co-op roles.
+- **Contact:** a panel with an email button and my GitHub and LinkedIn. I'm seeking 2027 New Grad roles.
 
 ## Features
 

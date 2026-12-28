@@ -18,7 +18,7 @@ import { localFit } from './fitLocal.js';
 function localFallback(question) {
   const q = question.toLowerCase();
   if (/intern|co-?op|new grad|2027|looking for|opportunit|seeking|open to|available/.test(q)) {
-    return "He's seeking **2027 New Grad** full-time roles (starting after his May 2027 graduation) and **Spring 2027 Co-op** roles in software engineering, embedded systems, data, cloud, and analytics. He's based in Charlotte, NC and open to relocating anywhere in the US. Reach out at soumyanilain@gmail.com to discuss opportunities.";
+    return "He's seeking **2027 New Grad** full-time roles (starting after his May 2027 graduation) in software engineering, embedded systems, data, cloud, and analytics. He's based in Charlotte, NC and open to relocating anywhere in the US. Reach out at soumyanilain@gmail.com to discuss opportunities.";
   }
   if (/pwc|experience|work|job/.test(q)) {
     return "Soumyanil worked at **PwC Acceleration Centers** for three years (Aug 2022 – Aug 2025) as a Software Development Engineer. He built enterprise full-stack features in Java, Spring Boot, and React, integrated with AWS and Azure, and contributed to data pipelines processing millions of records. He started as an intern in summer 2022 and converted to a return offer. Since September 2026 he's also been a Graduate Teaching Assistant at UNC Charlotte for ITIS 3300: Software Requirements, Analysis & Testing.";
@@ -59,7 +59,7 @@ function localFallback(question) {
   if (/^(hi|hello|hey)/.test(q)) {
     return "Hi there! Ask me anything about Soumyanil's experience, projects, tech stack, or what he's looking for next.";
   }
-  return "I have info on Soumyanil's experience at PwC, his projects (Resume Matcher, Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio, Ember RTOS, Cortex-M3 Simulator), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad and Spring 2027 Co-op search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
+  return "I have info on Soumyanil's experience at PwC, his projects (Resume Matcher, Sourcebook, MotionLCM, MatchTARA, Netflix Viewing Behavior, Tableau Portfolio, Ember RTOS, Cortex-M3 Simulator), tech stack, education at UNC Charlotte, his Graduate Teaching Assistant role, and his 2027 New Grad search. What would you like to know? You can also email him directly at soumyanilain@gmail.com.";
 }
 
 // ----- Direct call to Anthropic API (browser → API) -----------------------

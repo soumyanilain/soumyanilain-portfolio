@@ -48,6 +48,6 @@ TECH STACK
 - Embedded Systems: ARM Cortex-M3, C, C++17, ARM assembly, RTOS design, interrupts and scheduling, memory protection (MPU), UART drivers, GDB, QEMU, WebAssembly (from the Ember RTOS and Cortex-M3 Simulator projects, tested in emulation)
 
 CURRENT STATUS
-- Seeking 2027 New Grad full-time roles (starting after his May 2027 graduation) and Spring 2027 Co-op roles in software engineering, embedded systems, data, cloud, and analytics.
+- Seeking 2027 New Grad full-time roles (starting after his May 2027 graduation) in software engineering, embedded systems, data, cloud, and analytics. He is not looking for co-op roles.
 - Open to relocating anywhere in the United States.
 `.trim();
