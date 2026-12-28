@@ -64,7 +64,7 @@ HTML · CSS (custom properties, grid) · JavaScript ES modules · IBM Plex fonts
 ├── assets/
 │   ├── profile.jpg             Hero photo, original (fallback for old browsers, structured data)
 │   ├── profile-*.webp          Hero photo in three sizes; the browser picks the right one
-│   ├── og-image.jpg            1200x630 share image for LinkedIn, Slack, X and iMessage previews
+│   ├── share-card.jpg            1200x630 share image for LinkedIn, Slack, X and iMessage previews
 │   ├── icons/                  Browser tab icon (full photo) and the iPhone home-screen icon (also the chat avatar)
 │   ├── clips/                  Short silent clips of each live project (800x360 MP4), played on hover
 │   └── projects/               Screenshots of each live project at 960x600, plus 640px versions for smaller screens
@@ -123,7 +123,7 @@ A plain local server has no Netlify Functions, so the chat uses its keyword answ
 | Theme colors or the default theme | `css/base.css` (`--accent`, `--accent-dark`, `--accent-tint`, `--highlight`, `--accent-light`, `--accent-deep`) and `DEFAULT_THEME` in `js/themePicker.js` |
 | Dark mode colors | `css/base.css`, the `:root[data-mode="dark"]` blocks (neutrals plus lighter accents for each theme) |
 | Wake-up note on a project card | `index.html`: the `<p class="project-wake">` line above the card's links |
-| Share image | `assets/og-image.jpg` (1200x630); if you rename it, update `og:image` and `twitter:image` in the `<head>` |
+| Share image | `assets/share-card.jpg` (1200x630); if you rename it, update `og:image` and `twitter:image` in the `<head>` |
 | What the chat knows | `js/chat/knowledge.js` **and** the fallback answers in `js/chat/api.js` |
 | Chat quick-question buttons | `index.html`, search for `chat-suggestion` |
 | Search result / link preview text | The `<head>` of `index.html` |
